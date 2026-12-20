@@ -1,0 +1,94 @@
+name: bloodcount
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bloodcount}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bloodcount}
+      POSTGRES_DB: ${POSTGRES_DB:-bloodcount}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  mock-ai-0:
+    build: ./mock-ai
+    init: true
+    environment:
+      MOCK_UPSTREAM_NAME: mock-ai-0:8101
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      PORT: "8101"
+    expose:
+      - "8101"
+    restart: unless-stopped
+
+  mock-ai-1:
+    build: ./mock-ai
+    init: true
+    environment:
+      MOCK_UPSTREAM_NAME: mock-ai-1:8201
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      PORT: "8201"
+    expose:
+      - "8201"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-mock-api-key}
+      NGINX_ENVSUBST_FILTER: ^AI_API_KEY$$
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./logs:/var/log/nginx-hw
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+    environment:
+      PORT: "3430"
+      DATABASE_URL: postgres://${POSTGRES_USER:-bloodcount}:${POSTGRES_PASSWORD:-bloodcount}@db:5432/${POSTGRES_DB:-bloodcount}
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-api-key}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-31a-xg9wnl}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    ports:
+      - "3430:3430"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3430/api/health | grep -q ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:

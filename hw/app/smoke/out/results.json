@@ -1,0 +1,98 @@
+{
+ "V1": {
+  "pass": true,
+  "note": "health 200 · login 4 บัญชี 200 · รหัสผิด 401 · r11_w1_p1 → OK",
+  "seconds": 0.7,
+  "at": "2026-12-20T20:40:06Z"
+ },
+ "V2": {
+  "pass": true,
+  "note": "r11_w1_p1→OK · r11_w2_p1→WARN · r11_w3_p1→ALERT · r11_w4_p1→ALERT",
+  "seconds": 0.4,
+  "at": "2026-12-20T20:40:07Z"
+ },
+ "V3": {
+  "pass": true,
+  "note": "r11_w1_p3→OK · r11_w1_p4→WARN · r11_w1_p5→WARN",
+  "seconds": 0.4,
+  "at": "2026-12-20T20:40:07Z"
+ },
+ "V4": {
+  "pass": true,
+  "note": "r4_w1_p1→ALERT · r5_w1_p1→WARN · r6_w1_p1→WARN · r7_w1_p1→WARN · r8_w1_p1→OK · r9_w1_p1→OK",
+  "seconds": 0.4,
+  "at": "2026-12-20T20:40:07Z"
+ },
+ "V5": {
+  "pass": true,
+  "note": "r0_w0_p0→INVALID · r0_w1_p0→ALERT · r0_w1_p1→ALERT · r37_w1_p1→OK · r38_w1_p1→OK · r39_w1_p1→INVALID",
+  "seconds": 0.4,
+  "at": "2026-12-20T20:40:08Z"
+ },
+ "V6": {
+  "pass": true,
+  "note": "r39_w3_p0→INVALID · r6_w3_p1→ALERT · r7_w2_p4→WARN · r11_w3_p4→ALERT · slide→OK",
+  "seconds": 0.4,
+  "at": "2026-12-20T20:40:08Z"
+ },
+ "V7": {
+  "pass": true,
+  "note": "0→400 · 1→201 · 2→201 · 29→201 · 30→201 · 31→400 · 5242879B→201 · 5242880B→201 · 5242881B→400 · 2 ดี + note.txt→400 ไม่เพิ่มแถว",
+  "seconds": 3.4,
+  "at": "2026-12-20T20:40:12Z"
+ },
+ "V8": {
+  "pass": true,
+  "note": "ด่วน 4→201 · 5→201 · 6→400 (ไม่เพิ่มแถว) · data-urgent true/false ถูก",
+  "seconds": 0.8,
+  "at": "2026-12-20T20:40:12Z"
+ },
+ "V9": {
+  "pass": true,
+  "note": "ลำดับตาม data-seq = UUUUNUUUUNUUNNNNNNNN · ด่วนล้วน 10 → seq 1–10",
+  "seconds": 2.0,
+  "at": "2026-12-20T20:40:14Z"
+ },
+ "V10": {
+  "pass": true,
+  "note": "fail2 → OK attempts 3 · poison → ERROR attempts 3 (ไม่มีครั้งที่ 4) · ok1/ok2 → OK · ส่ง poison ใหม่ได้รายการใหม่ 201 (กดซ้ำ 409)",
+  "seconds": 5.9,
+  "at": "2026-12-20T20:40:20Z"
+ },
+ "V11": {
+  "pass": true,
+  "note": "180+19=199→201 · 199+1=200→201 · 200+1→429 Retry-After 60 · 200+8→429 Retry-After 60 · 200+9→429 Retry-After 120 · ด่วน 5→201 · telemetry-pending=200 · P=199 สองหน่วยส่งพร้อมกัน → [201, 429]",
+  "seconds": 1.7,
+  "at": "2026-12-20T20:40:22Z"
+ },
+ "V12": {
+  "pass": true,
+  "note": "staff1/admin1 → 403 · เหตุผล 9→400 · 9(มีช่องว่าง)→400 · 10→200 · 11→200 · data-status OK, data-original-status WARN · ประวัติ 2 ครั้งพร้อมผู้แก้",
+  "seconds": 0.4,
+  "at": "2026-12-20T20:40:22Z"
+ },
+ "V13": {
+  "pass": true,
+  "note": "1/2/0→33.3 red · 1/15/0→6.3 red · 2/1/0→66.7 red · 51/22/0→69.9 red · 7/3/0→70.0 none · 47/20/0→70.1 none · 7/3/5→70.0 none · 0/0/1→NA none · แก้ WARN→OK: 50.0→100.0 · CSV 2 แถว หัวคอลัมน์และตัวเลขตรง report-row (U1 total 5, ok_rate 33.3)",
+  "seconds": 10.8,
+  "at": "2026-12-20T20:40:33Z"
+ },
+ "V14": {
+  "pass": true,
+  "note": "staff2 เห็นเฉพาะ U2 · ภาพ U1 → 403 · admin1 ส่งงาน 403 แก้ผล 403 · staff1 /telemetry→307 · admin1 /submit→307 · admin1 /results→307 · admin1 /report→307 · reviewer1 /submit→307 · staff1 /report→307 · reviewer1 /telemetry→307",
+  "seconds": 0.5,
+  "at": "2026-12-20T20:40:34Z"
+ },
+ "V15": {
+  "pass": true,
+  "note": "30 รายการจบใน 1.0s · upstream-row 172.19.0.2:8101=15 (up), 172.19.0.3:8201=15 (up) · nginx_access.log มี ['172.19.0.2:8101', '172.19.0.3:8201']",
+  "seconds": 1.1,
+  "at": "2026-12-20T20:40:35Z"
+ },
+ "V16": {
+  "pass": true,
+  "note": "stop mock-ai-1 → รอ 10s → 20 รายการ OK ครบใน 1.0s (attempts ['1']) · telemetry 172.19.0.2:8101=20 up · ส่งทันทีหลัง stop (ไม่รอ) ก็ OK ครบ 20 · start mock-ai-1 แล้วกลับมาใช้ 2 upstream",
+  "seconds": 20.4,
+  "at": "2026-12-20T20:40:55Z"
+ }
+}

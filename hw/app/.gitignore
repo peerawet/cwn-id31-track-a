@@ -1,0 +1,8 @@
+.env
+node_modules/
+.next/
+__pycache__/
+*.tsbuildinfo
+next-env.d.ts
+logs/*.log
+smoke/_fresh/

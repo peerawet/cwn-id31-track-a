@@ -1,0 +1,597 @@
+{
+ "run_id": "bloodcount-20261221-030634",
+ "mode": "run",
+ "goal": "สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน",
+ "created": "2026-12-21T03:06:34+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B01 (1 ใน 14 บล็อก): โครงโปรเจกต์ Docker Compose และ Next.js\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง docker-compose.yml .env.example web/Dockerfile web/package.json (Next.js + TypeScript + pg) web/tsconfig.json logs/.gitkeep และโครงหน้าเปล่า เว็บพอร์ต 3430 ให้ build ใน image ไม่ใช้ dev server ยังไม่ต้องเขียน mock-ai nginx หรือ logic\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose config ผ่าน มี service web db nginx mock-ai-0 mock-ai-1 และ .env.example เป็นโหมดจำลองครบทุกค่าใน DESIGN 9.1\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ docker-compose.yml\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:06:37+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนเสร็จแล้ว: `/workspace/plans/bloodcount/app/docker-compose.yml` และ `.env.example`, `web/Dockerfile`, `web/package.json`, `web/tsconfig.json`, `logs/.gitkeep` พร้อมโครงหน้าเปล่าใน `web/src/app` (login, submit, results, report, telemetry, `/api/health`) ผ่านเกณฑ์ตามที่ตรวจได้: `docker compose config` ผ่าน, มี service ครบทั้ง 5 ตัว (web, db, nginx, mock-ai-0, mock-ai-1) และ `.env.example` มีค่าโหมดจำลองครบตาม DESIGN 9.1 ผมยังไม่ได้ build image หรือรัน `docker compose up`",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B01.md",
+   "ended": "2026-12-21T03:07:38+07:00",
+   "duration_s": 60.9,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "debate",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B09 (1 ใน 14 บล็อก): ตัดสินค่าเทรน: imgsz epoch และ augmentation\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด เลือก imgsz epochs batch augmentation และวิธีเลือก conf_threshold จาก validation สำหรับ YOLO11s บน RTX 3090 ตัวชี้วัดคือ status_agreement ซึ่งขึ้นกับจำนวน WBC และ Platelets อ้างอิง /workspace/ref/03_week03/02_VastAi_Application/lab1_yolo\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/bloodcount/app/ai/train/DECISION.md — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ถูกลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): เลือกค่าชุดเดียว มีเหตุผลจากขนาดข้อมูล 255 ภาพ · epoch ≥ 10 · จบใน 60 นาที\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "debate",
+    "accounts": [
+     "yolo",
+     "cyolo"
+    ],
+    "judge": "yolo",
+    "judge_difficulty": 2,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [],
+   "started": "2026-12-21T03:06:37+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "judge": {
+    "account": "yolo2",
+    "verdict": {
+     "winner": "A",
+     "answer": "# DECISION.md — ค่าเทรน YOLO11s (บล็อก B09)\n\nผู้ตัดสิน: B09 · run `bloodcount-20261221-030634` · ป้ายเครื่อง `hw-31a-xg9wnl`\n\n## 1. ค่าที่เลือก (ชุดเดียว)\n\n| พารามิเตอร์ | ค่า |\n|---|---|\n| โมเดลตั้งต้น | `yolo11s.pt` (fine-tune 3 คลาส plt/rbc/wbc ยึดชื่อคลาส) |\n| `imgsz` | **640** |\n| `epochs` | **50** (≥ 10) |\n| `batch` | **16** |\n| `seed` | `SEED` ตามสูตรในโจทย์กลาง · `deterministic=True` |\n| `device` | `0` (RTX 3090 ใบเดียว) |\n| `patience` | 50 (ไม่ให้ early stop ตัดก่อน epoch 3) |\n| `save_period` | 1 (เก็บ checkpoint ทุก epoch เพื่อคัด `epoch3.pt` เป็น `baseline.pt`) |\n| `workers` / `cache` | 8 / `ram` |\n| `conf_threshold` | เลือกจาก validation (§4) ค่าเดียวใช้ตลอด ห้ามเปลี่ยนตอนวัดผล |\n\n## 2. Augmentation\n\nภาพสเมียร์ไม่มีทิศบน-ล่าง/ซ้าย-ขวาตายตัว จึง flip ได้ทั้งสองแกน สีย้อมต่างกันเล็กน้อยจึงเปิด HSV ระดับกลาง\n\n| พารามิเตอร์ | ค่า | เหตุผล |\n|---|---|---|\n| `fliplr` / `flipud` | 0.5 / 0.5 | ภาพไม่มีทิศ |\n| `mosaic` | 1.0 | เพิ่มความหลากหลายจากข้อมูลน้อย |\n| `close_mosaic` | 10 | 10 epoch สุดท้ายปิด mosaic ให้ใกล้ภาพตอนใช้งาน |\n| `scale` | 0.3 | ขนาดเซลล์ใกล้กัน กันเกล็ดเลือดเล็กหาย |\n| `translate` | 0.1 | ค่าปริยาย |\n| `degrees` | 0 | หมุนแล้วกรอบขยายเพี้ยน |\n| `hsv_h`/`hsv_s`/`hsv_v` | 0.015 / 0.5 / 0.3 | ชดเชยสีย้อมและแสง ไม่ให้สีเพี้ยนจนแยก RBC/WBC ไม่ได้ |\n| `mixup` | 0.0 | ซ้อนภาพทำให้จำนวนเซลล์กำกวม กระทบ `status_agreement` |\n| `copy_paste` | 0.0 | ไม่จำเป็น |\n\n## 3. เหตุผลจากขนาดข้อมูล 255 ภาพ\n\n- 255 ภาพ ÷ batch 16 ≈ 16 iteration/epoch → 50 epoch ≈ 800 iteration พอ fine-tune จาก COCO โดยไม่ overfit เมื่อมี augmentation; ถ้าใช้ 10–20 epoch จะได้เพียง 160–320 iteration และ warmup กินสัดส่วนสูง\n- batch 32 จะเหลือ 8 iteration/epoch (รวม 400) อัปเดตน้อยเกินไป; batch 16 มี noise พอช่วย generalize และ VRAM 24 GB เหลือเฟือ\n- imgsz 640 = ขนาดต้นฉบับ (640×480) ไม่ต้องย่อ เกล็ดเลือดเล็กและมีผลต่อ WARN (plt ≥ 4); 960 เป็นแค่การขยาย ไม่คุ้มเวลา\n- `status_agreement` ขึ้นกับจำนวน WBC (2 → WARN, ≥ 3 → ALERT) และ Platelets (≥ 4 → WARN) นับผิด 1 เซลล์ก็เปลี่ยนสถานะ จึงเน้น recall/precision ของ WBC และ Platelets ไม่ใช่แค่ mAP รวม\n- `baseline.pt` = checkpoint จบ epoch 3 (ยังอยู่ใน warmup ของการเทรน 50 epoch) จึงมีโอกาสสูงที่ `status_agreement` ต่ำกว่าโมเดลสุดท้าย ≥ 5.0 จุดร้อยละ (NFR-04)\n\n## 4. วิธีเลือก `conf_threshold` จาก validation\n\nใช้เฉพาะ Validation Set 73 ภาพ ห้ามแตะ Test Set 36 ภาพ/ชุดวัดผลลับ\n\n1. รัน `best.pt` บน validation ด้วย `conf=0.10` (เกณฑ์ขั้นต่ำที่ API ส่งกรอบกลับ) เก็บกรอบดิบทุกภาพ\n2. แปลงเป็นสถานะด้วยกติกาเดียวกับเว็บ ลำดับ INVALID → ALERT → WARN → OK: รวม = rbc+wbc+plt เป็น 0 หรือ > 40 → INVALID; wbc ≥ 3 หรือ rbc < 5 → ALERT; wbc = 2 หรือ plt ≥ 4 หรือ rbc 5–7 → WARN; อื่น ๆ → OK\n3. กวาด t = 0.10, 0.15, … , 0.80 (ก้าว 0.05) นับกรอบ conf ≥ t แยกคลาส แล้วคำนวณ `status_agreement` = ภาพที่สถานะตรงเฉลย ÷ 73 × 100\n4. เลือก t ที่ `status_agreement` สูงสุด ถ้าเสมอเป็น plateau เลือกค่ากลางของช่วงที่เสมอ ถ้ายังเสมอดู macro-F1 ของการนับ WBC/Platelets\n5. ช่วงที่คาดว่าดี 0.25–0.45 (0.25 ในเอกสารเป็นแค่ตัวอย่าง)\n6. บันทึกค่าเดียวใน `train-config.json` พร้อม `imgsz=640` ใช้ค่าเดียวกันกับ `baseline.pt` ห้ามปรับจูนซ้ำหลังเห็นผลชุดลับ\n\n## 5. งบเวลา (≤ 60 นาที)\n\n| ช่วง | ประมาณการบน RTX 3090 |\n|---|---|\n| เทรน 50 epoch (16 iter/epoch + val 73 ภาพ) | ราว 4–8 นาที |\n| โหลด dataset/โมเดล/AMP check | ≤ 2 นาที |\n| กวาด `conf_threshold` | ≤ 1 นาที |\n| เผื่อความเสี่ยง | ≥ 3 เท่า |\n\nรวมราว 8–12 นาที เหลือเผื่อเกิน 45 นาที ถ้า epoch แรกช้ากว่า 60 วินาทีให้ตรวจ `cache`/`workers` และถ้าจำเป็นลดเหลือ 30 epoch (ยัง ≥ 10) พร้อมบันทึกเหตุผลใน `train-config.json`\n\n## 6. ข้อกำหนดการบันทึกผล\n\n- `train-config.json`: model, epochs=50, imgsz=640, batch=16, seed, conf_threshold, augmentation ทั้งหมดใน §2, เวลาเริ่ม/จบช่วง train\n- `best.pt` เลือกโดย fitness บน validation (ค่าปริยาย Ultralytics) ไม่ใช้ Test Set\n- `baseline.pt` = checkpoint จบ epoch 3 ของการเทรนครั้งเดียวกัน (นับ epoch แรกเป็น 1)\n- ไม่ใส่ `ROBOFLOW_API_KEY` หรือ key ใด ๆ ในไฟล์ ใช้ผ่านตัวแปรสภาพแวดล้อมเท่านั้น\n\n## 7. สรุปตรวจรับ\n\n| เกณฑ์ | ผล |\n|---|---|\n| เลือกค่าชุดเดียว | ใช่ (§1) |\n| มีเหตุผลจากข้อมูล 255 ภาพ | ใช่ (§3) |\n| epoch ≥ 10 | ใช่ (50) |\n| จบใน 60 นาที | ใช่ (ประมาณ 8–12 นาที) |\n",
+     "reason": "คำตอบ A ถูกต้องตามเอกสาร ผมเทียบกับ REQUIREMENTS.md และโจทย์ข้อ 9 แล้ว: เลือกค่าชุดเดียว (640/50/16) โดยมีเหตุผลจากข้อมูล 255 ภาพ, epoch ≥ 10, ใช้ save_period=1 เพื่อเก็บ baseline.pt ที่จบ epoch 3 ตามโจทย์, ใช้ SEED ตามสูตรกลาง, กติกาสถานะ INVALID>ALERT>WARN>OK ตรงกับ BR-R1..R4, เลือก conf_threshold จาก validation 73 ภาพโดยไม่แตะชุดลับ และมีงบเวลา. คำตอบ B ใช้ได้ในภาพรวม (640/30/16) แต่ไม่ระบุการเก็บ checkpoint epoch 3 สำหรับ baseline.pt, ไม่ระบุ SEED ตามสูตรโจทย์, ไม่อ้างขนาด validation, งบเวลาไม่ชัด และกำหนด augmentation แบบหมุน 10° ซึ่งทำให้กรอบเพี้ยนโดยไม่มีเหตุผลรองรับ. ข้อสังเกต: ตัวเลขสถิติชุดข้อมูลบางตัวใน A (WBC/Platelets เฉลี่ย 1.0) ผมยังไม่ได้ตรวจกับข้อมูลจริง แต่ไม่กระทบค่าที่เลือก"
+    }
+   },
+   "value": "# DECISION.md — ค่าเทรน YOLO11s (บล็อก B09)\n\nผู้ตัดสิน: B09 · run `bloodcount-20261221-030634` · ป้ายเครื่อง `hw-31a-xg9wnl`\n\n## 1. ค่าที่เลือก (ชุดเดียว)\n\n| พารามิเตอร์ | ค่า |\n|---|---|\n| โมเดลตั้งต้น | `yolo11s.pt` (fine-tune 3 คลาส plt/rbc/wbc ยึดชื่อคลาส) |\n| `imgsz` | **640** |\n| `epochs` | **50** (≥ 10) |\n| `batch` | **16** |\n| `seed` | `SEED` ตามสูตรในโจทย์กลาง · `deterministic=True` |\n| `device` | `0` (RTX 3090 ใบเดียว) |\n| `patience` | 50 (ไม่ให้ early stop ตัดก่อน epoch 3) |\n| `save_period` | 1 (เก็บ checkpoint ทุก epoch เพื่อคัด `epoch3.pt` เป็น `baseline.pt`) |\n| `workers` / `cache` | 8 / `ram` |\n| `conf_threshold` | เลือกจาก validation (§4) ค่าเดียวใช้ตลอด ห้ามเปลี่ยนตอนวัดผล |\n\n## 2. Augmentation\n\nภาพสเมียร์ไม่มีทิศบน-ล่าง/ซ้าย-ขวาตายตัว จึง flip ได้ทั้งสองแกน สีย้อมต่างกันเล็กน้อยจึงเปิด HSV ระดับกลาง\n\n| พารามิเตอร์ | ค่า | เหตุผล |\n|---|---|---|\n| `fliplr` / `flipud` | 0.5 / 0.5 | ภาพไม่มีทิศ |\n| `mosaic` | 1.0 | เพิ่มความหลากหลายจากข้อมูลน้อย |\n| `close_mosaic` | 10 | 10 epoch สุดท้ายปิด mosaic ให้ใกล้ภาพตอนใช้งาน |\n| `scale` | 0.3 | ขนาดเซลล์ใกล้กัน กันเกล็ดเลือดเล็กหาย |\n| `translate` | 0.1 | ค่าปริยาย |\n| `degrees` | 0 | หมุนแล้วกรอบขยายเพี้ยน |\n| `hsv_h`/`hsv_s`/`hsv_v` | 0.015 / 0.5 / 0.3 | ชดเชยสีย้อมและแสง ไม่ให้สีเพี้ยนจนแยก RBC/WBC ไม่ได้ |\n| `mixup` | 0.0 | ซ้อนภาพทำให้จำนวนเซลล์กำกวม กระทบ `status_agreement` |\n| `copy_paste` | 0.0 | ไม่จำเป็น |\n\n## 3. เหตุผลจากขนาดข้อมูล 255 ภาพ\n\n- 255 ภาพ ÷ batch 16 ≈ 16 iteration/epoch → 50 epoch ≈ 800 iteration พอ fine-tune จาก COCO โดยไม่ overfit เมื่อมี augmentation; ถ้าใช้ 10–20 epoch จะได้เพียง 160–320 iteration และ warmup กินสัดส่วนสูง\n- batch 32 จะเหลือ 8 iteration/epoch (รวม 400) อัปเดตน้อยเกินไป; batch 16 มี noise พอช่วย generalize และ VRAM 24 GB เหลือเฟือ\n- imgsz 640 = ขนาดต้นฉบับ (640×480) ไม่ต้องย่อ เกล็ดเลือดเล็กและมีผลต่อ WARN (plt ≥ 4); 960 เป็นแค่การขยาย ไม่คุ้มเวลา\n- `status_agreement` ขึ้นกับจำนวน WBC (2 → WARN, ≥ 3 → ALERT) และ Platelets (≥ 4 → WARN) นับผิด 1 เซลล์ก็เปลี่ยนสถานะ จึงเน้น recall/precision ของ WBC และ Platelets ไม่ใช่แค่ mAP รวม\n- `baseline.pt` = checkpoint จบ epoch 3 (ยังอยู่ใน warmup ของการเทรน 50 epoch) จึงมีโอกาสสูงที่ `status_agreement` ต่ำกว่าโมเดลสุดท้าย ≥ 5.0 จุดร้อยละ (NFR-04)\n\n## 4. วิธีเลือก `conf_threshold` จาก validation\n\nใช้เฉพาะ Validation Set 73 ภาพ ห้ามแตะ Test Set 36 ภาพ/ชุดวัดผลลับ\n\n1. รัน `best.pt` บน validation ด้วย `conf=0.10` (เกณฑ์ขั้นต่ำที่ API ส่งกรอบกลับ) เก็บกรอบดิบทุกภาพ\n2. แปลงเป็นสถานะด้วยกติกาเดียวกับเว็บ ลำดับ INVALID → ALERT → WARN → OK: รวม = rbc+wbc+plt เป็น 0 หรือ > 40 → INVALID; wbc ≥ 3 หรือ rbc < 5 → ALERT; wbc = 2 หรือ plt ≥ 4 หรือ rbc 5–7 → WARN; อื่น ๆ → OK\n3. กวาด t = 0.10, 0.15, … , 0.80 (ก้าว 0.05) นับกรอบ conf ≥ t แยกคลาส แล้วคำนวณ `status_agreement` = ภาพที่สถานะตรงเฉลย ÷ 73 × 100\n4. เลือก t ที่ `status_agreement` สูงสุด ถ้าเสมอเป็น plateau เลือกค่ากลางของช่วงที่เสมอ ถ้ายังเสมอดู macro-F1 ของการนับ WBC/Platelets\n5. ช่วงที่คาดว่าดี 0.25–0.45 (0.25 ในเอกสารเป็นแค่ตัวอย่าง)\n6. บันทึกค่าเดียวใน `train-config.json` พร้อม `imgsz=640` ใช้ค่าเดียวกันกับ `baseline.pt` ห้ามปรับจูนซ้ำหลังเห็นผลชุดลับ\n\n## 5. งบเวลา (≤ 60 นาที)\n\n| ช่วง | ประมาณการบน RTX 3090 |\n|---|---|\n| เทรน 50 epoch (16 iter/epoch + val 73 ภาพ) | ราว 4–8 นาที |\n| โหลด dataset/โมเดล/AMP check | ≤ 2 นาที |\n| กวาด `conf_threshold` | ≤ 1 นาที |\n| เผื่อความเสี่ยง | ≥ 3 เท่า |\n\nรวมราว 8–12 นาที เหลือเผื่อเกิน 45 นาที ถ้า epoch แรกช้ากว่า 60 วินาทีให้ตรวจ `cache`/`workers` และถ้าจำเป็นลดเหลือ 30 epoch (ยัง ≥ 10) พร้อมบันทึกเหตุผลใน `train-config.json`\n\n## 6. ข้อกำหนดการบันทึกผล\n\n- `train-config.json`: model, epochs=50, imgsz=640, batch=16, seed, conf_threshold, augmentation ทั้งหมดใน §2, เวลาเริ่ม/จบช่วง train\n- `best.pt` เลือกโดย fitness บน validation (ค่าปริยาย Ultralytics) ไม่ใช้ Test Set\n- `baseline.pt` = checkpoint จบ epoch 3 ของการเทรนครั้งเดียวกัน (นับ epoch แรกเป็น 1)\n- ไม่ใส่ `ROBOFLOW_API_KEY` หรือ key ใด ๆ ในไฟล์ ใช้ผ่านตัวแปรสภาพแวดล้อมเท่านั้น\n\n## 7. สรุปตรวจรับ\n\n| เกณฑ์ | ผล |\n|---|---|\n| เลือกค่าชุดเดียว | ใช่ (§1) |\n| มีเหตุผลจากข้อมูล 255 ภาพ | ใช่ (§3) |\n| epoch ≥ 10 | ใช่ (50) |\n| จบใน 60 นาที | ใช่ (ประมาณ 8–12 นาที) |",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B09.md",
+   "ended": "2026-12-21T03:07:52+07:00",
+   "duration_s": 75.0,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B11 (1 ใน 14 บล็อก): GPU serving: FastAPI micro-batching และ NGINX\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง ai/serve/server.py cluster.sh nginx.conf nginx_c1.conf nginx_c2.conf พอร์ต 8101–8104 และ 8201–8204 อ้างอิง /workspace/ref/03_week03/02_VastAi_Application/lab6_microbatch_lb/code_reference มีคำสั่งสลับ baseline กับ trained และหยุดเฉพาะกลุ่ม GPU 1\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/ai/serve/server.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทดลองด้วยโมเดลปลอมบน CPU แล้ว /predict ตอบตาม contract · nginx -t ผ่านทั้ง c1 c2 c3\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/serve/server.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:06:37+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "`/predict` ตอบตาม contract ด้วยโมเดลปลอมบน CPU และ `nginx -t` ผ่านทั้ง c1, c2 และ c3 แต่ยังไม่ได้ทดสอบ `cluster.sh` หรือโมเดล YOLO จริง\n\nผมสร้างไฟล์ไว้ที่ `/workspace/plans/bloodcount/app/ai/serve/`: `server.py`, `cluster.sh`, `nginx.conf` (c3), `nginx_c1.conf`, `nginx_c2.conf`, `api_key.map.example` และ `.gitignore`\n\nคำสั่งให้ \"เขียนเฉพาะ server.py\" ขัดกับเกณฑ์ที่ต้องรัน `nginx -t` ผมจึงเขียนไฟล์อื่นที่ระบุให้บล็อกนี้ด้วย และไม่ได้แตะไฟล์ของบล็อกอื่น\n\n- **`/predict` และ NGINX:** ถ้าไม่ส่ง key NGINX ตอบ 401 และถ้าส่ง key ถูกก็ตอบ 200 พร้อม `X-Request-Id` กับ `X-Upstream`. ผมยิงผ่าน NGINX จริงด้วย container `nginx:1.27` และมี server ปลอมรันอยู่ตัวเดียวที่พอร์ต 8101. คำขอแบบ 8 ตัวพร้อมกันตอบ 200 ครบ ส่วนไฟล์ที่ไม่ใช่ภาพตอบ 400\n- **`cluster.sh`:** ผ่านการตรวจ `bash -n` เท่านั้น. มีคำสั่ง `up --config c1|c2|c3 --model trained|baseline|fake`, `swap baseline|trained`, `kill-gpu 1`, `status` และ `down`. ยังไม่ได้รันกับ NGINX native หรือ GPU จริง\n- **key:** ไม่มีค่า key จริงในไฟล์ที่ commit. NGINX อ่าน key จาก `api_key.map` ซึ่ง `cluster.sh` สร้างและ `.gitignore` กันไว้",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B11.md",
+   "ended": "2026-12-21T03:09:03+07:00",
+   "duration_s": 145.7,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B02 (1 ใน 14 บล็อก): Schema ฐานข้อมูล บัญชีทดสอบ และสิทธิ์\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง web/db/schema.sql web/db/init.ts web/lib/db.ts web/lib/auth.ts และ API login logout ตาม DESIGN 2 8 และ 9.2\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/web/db/schema.sql (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): schema ครบตาม ER · seed 4 บัญชีแบบรันซ้ำได้ · รหัสผ่านเก็บเป็น hash · requireRole ตรวจบทบาทที่เซิร์ฟเวอร์\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/db/schema.sql\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:07:38+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `web/db/schema.sql` แล้ว พร้อม `web/db/init.ts`, `web/lib/db.ts`, `web/lib/auth.ts`, `web/lib/password.ts`, `web/src/app/api/auth/login/route.ts` และ `web/src/app/api/auth/logout/route.ts` (ทั้งหมดอยู่ใต้ `/workspace/plans/bloodcount/app/`)\n\nเกณฑ์เสร็จผ่านทั้ง 4 ข้อ ผมทดสอบกับ Postgres 16 จริงใน Docker:\n- **Schema:** ครบ 6 ตารางตาม ER และรันซ้ำได้\n- **Seed:** 4 บัญชี (`staff1`, `staff2`, `reviewer1`, `admin1`) เรียก `initDb()` ซ้ำแล้วยังเป็น 4 แถว\n- **รหัสผ่าน:** เก็บเป็น scrypt hash และ `verifyPassword` ผ่านกับ `Hw-test-pass` ส่วนรหัสผิดไม่ผ่าน\n- **`requireRole`:** อ่านบทบาทจากฐานข้อมูลทุกคำขอ ตอบ 401 เมื่อยังไม่ล็อกอิน และ 403 เมื่อบทบาทไม่ตรง\n\ntsc ผ่านเฉพาะ `db/init.ts` กับ `lib/*` ส่วนไฟล์ route ของ login/logout ยังไม่ได้ทดสอบ รวมถึงการล็อกอินผ่าน API จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B02.md",
+   "ended": "2026-12-21T03:09:26+07:00",
+   "duration_s": 107.6,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B03 (1 ใน 14 บล็อก): mock-ai และ NGINX โหมดจำลอง\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง mock-ai/server.py mock-ai/Dockerfile nginx/nginx.conf (template แทนค่า key ตอนเปิด container) ตาม DESIGN 5 และ 9.3 ใช้ Python stdlib ล็อกรูปแบบ hw ที่ logs/nginx_access.log\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/mock-ai/server.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): mock ตอบตามชื่อไฟล์ รวม poison และ fail2 · nginx -t ผ่าน · คำขอไม่มี key ได้ 401\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ mock-ai/server.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-21T03:07:38+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียน [mock-ai/server.py](/workspace/plans/bloodcount/app/mock-ai/server.py) แล้ว ทดสอบชื่อไฟล์, ค่าเริ่มต้น, `poison` และ `fail2` ผ่านครบ\n\nเกณฑ์ NGINX (`nginx -t` และไม่มี key ได้ 401) ตรวจไม่ได้ในขอบเขตนี้ เพราะกำหนดให้เขียนเฉพาะ `mock-ai/server.py` ครับ",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B03.md",
+   "ended": "2026-12-21T03:08:28+07:00",
+   "duration_s": 49.3,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B04 (1 ใน 14 บล็อก): กติกา R1–R4 G7–G10 และโหมดบั๊ก พร้อม unit test\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง web/lib/rules.ts (toAnswer decide limits) web/lib/report.ts (อัตราปกติ สีแดง วันตาม Asia/Bangkok) และ web/tests/*.test.ts อ่านค่าขอบจาก /workspace/ref/a/docs/TEST-DATA.md และสเปกของโหมดบั๊กจาก /workspace/ref/a/docs/BUGS-SECRET.md ห้ามเขียนเนื้อหาของ BUGS-SECRET ลงคำตอบ board หรือ comment\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): unit test ผ่านทุกค่าขอบใน TEST-DATA.md เมื่อ BUG_MODE=0\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/rules.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:07:38+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `web/lib/rules.ts`, `web/lib/report.ts` และ `web/tests/rules.test.ts` แล้ว (ทั้งหมดอยู่ใต้ `/workspace/plans/bloodcount/app`) ผ่านเกณฑ์เสร็จ: unit test ผ่านครบ 32/32 ทุกค่าขอบใน TEST-DATA.md เมื่อ `BUG_MODE=0` รันด้วย `node --test web/tests/*.test.ts` (Node 22) ผ่านเช่นกันเมื่อ `BUG_MODE=1`",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B04.md",
+   "ended": "2026-12-21T03:08:18+07:00",
+   "duration_s": 39.1,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [
+     "B09"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B10 (1 ใน 14 บล็อก): สคริปต์ข้อมูล เทรน และวัด validation\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง ai/train/prepare.py train.py validate.py: SEED จาก nonce xg9wnlaprsnn · train-log.csv 1 บรรทัดต่อ step · val-log.csv · baseline.pt หลังจบ epoch ที่ 3 · หยุดเองก่อน 55 นาที · เลือก conf_threshold จาก validation · model-card.json และ DATA-CARD.md สร้างจากค่าจริงเท่านั้น\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทดลองบน CPU กับข้อมูลสังเคราะห์ 1–2 epoch แล้วได้ไฟล์ log ครบตาม schema · split.json 255 และ 73 · ไม่แตะ Test Set\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- {{file:B09}} (ผลของ B09: ตัดสินค่าเทรน: imgsz epoch และ augmentation)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train/train.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B09"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:07:52+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/bloodcount/app/ai/train/train.py` แล้ว และผ่านเกณฑ์เสร็จ ผมรันบน CPU กับข้อมูลสังเคราะห์ 3–4 epoch (รันแล้วยังไม่ได้ลบไฟล์ทดสอบใน /tmp/b10test)\n- **ผลที่ได้:** `train-log.csv` มี 1 บรรทัดต่อ step (64 step ใน 4 epoch), `val-log.csv` มี 1 บรรทัดต่อ epoch, ได้ `baseline.pt` หลังจบ epoch 3, `best.pt`, `split.json` 255/73, `train-config.json`, `model-card.json`, `DATA-CARD.md` และ `curves.png`\n- **ที่ไม่ได้ทดสอบ:** การดาวน์โหลด Roboflow ของจริง และการทำงานบน GPU\n- **ไฟล์เดียวแทนสามไฟล์:** เพราะให้เขียนเฉพาะ `train.py` ผมจึงรวม `prepare`, `train` และ `validate` เป็นคำสั่งย่อยในไฟล์เดียว รันเทรนจริงด้วย `python train.py all` หลังตั้ง `ROBOFLOW_API_KEY` ใน env ถ้าจะให้แยกเป็น `prepare.py` กับ `validate.py` ต้องแก้เป็นงานใหม่ เพราะอยู่นอกขอบเขตที่ได้รับ\n- **การเทรนจริง:** ค่า epoch/imgsz/aug ตั้งตาม B09 และหยุดเองที่ 55 นาที ถ้าได้น้อยกว่า 10 epoch สคริปต์จะเตือนทาง stderr ส่วนการเลือก `conf_threshold` กวาดจาก validation 73 ภาพ ใช้ค่าเดียวกับ `baseline.pt`",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B10.md",
+   "ended": "2026-12-21T03:11:53+07:00",
+   "duration_s": 240.4,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B12",
+    "depends_on": [
+     "B11"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B12 (1 ใน 14 บล็อก): สคริปต์วัดชุดลับ loadgen และ failover\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง ai/eval/run_eval.py ai/loadgen/loadgen.py failover.py summarize.py ตามหัวข้อ การวัด Serving และ schema ในโจทย์กลาง SLO p95 ≤ 500 ms error < 1% ห้ามส่งซ้ำและห้ามแต่งค่า\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทดลองกับ server ปลอมแล้ว summary.json ตรงกับที่คำนวณซ้ำจาก loadgen_raw.jsonl · ORDER ตรงสูตร\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/ai/serve/server.py (ผลของ B11: GPU serving: FastAPI micro-batching และ NGINX)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/loadgen/loadgen.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B11"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:09:04+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/bloodcount/app/ai/loadgen/loadgen.py` แล้ว (คำสั่ง `load`, `failover`, `summarize`) และผ่านเกณฑ์เสร็จ\n\n- **ตรวจกับ server ปลอม:** ค่าใน `summary.json` (requests, error_rate, throughput, p95 แบบ nearest-rank, capacity) ตรงกับที่คำนวณซ้ำจาก `loadgen_raw.jsonl`\n- **ORDER:** ลำดับรายการของผู้ใช้ตรงสูตร `ORDER[(u+j)%len]` ที่ตรวจกับ sha256(`nonce:id`)\n\nข้อจำกัดที่ยังไม่ได้ทดสอบ:\n- **ฝั่ง failover:** ทดลองด้วยการหยุดที่วินาที 3 และใช้ `--kill-cmd true` ซึ่งไม่ได้หยุด process จริง จึงยังไม่ได้ทดสอบกับ NGINX และ server จริง\n- **สัดส่วน 30/40/90:** ถังนับ error เป็นช่วง 30/40/90 ตายตัว การรันสั้นในการทดสอบจึงไม่ได้พิสูจน์สัดส่วนนี้",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B12.md",
+   "ended": "2026-12-21T03:10:41+07:00",
+   "duration_s": 97.7,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B02",
+     "B03",
+     "B04"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B05 (1 ใน 14 บล็อก): Dispatcher: ลำดับ 4 : 1 ลองซ้ำ และกู้งานค้าง\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง web/lib/dispatcher.ts web/lib/ai-client.ts และ test กับ PostgreSQL จริง บันทึก X-Request-Id และ X-Upstream ตามที่ได้รับ แยกหลายที่อยู่ที่คั่นด้วยจุลภาคสำหรับ telemetry\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/web/lib/dispatcher.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): G4 G5 ถูกตาม DESIGN 6 · seq ไม่ซ้ำแม้ 8 worker · attempts ไม่เกิน 3 · งานค้างถูกหยิบต่อ · reset แล้วผลเก่าไม่เขียนทับ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/web/db/schema.sql (ผลของ B02: Schema ฐานข้อมูล บัญชีทดสอบ และสิทธิ์)\n- /workspace/plans/bloodcount/app/mock-ai/server.py (ผลของ B03: mock-ai และ NGINX โหมดจำลอง)\n- /workspace/plans/bloodcount/app/web/lib/rules.ts (ผลของ B04: กติกา R1–R4 G7–G10 และโหมดบั๊ก พร้อม unit test)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/dispatcher.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "G4 G5 ถูกตาม DESIGN 6 · seq ไม่ซ้ำแม้ 8 worker · attempts ไม่เกิน 3 · งานค้างถูกหยิบต่อ · reset แล้วผลเก่าไม่เขียนทับ · ไฟล์ /workspace/plans/bloodcount/app/web/lib/dispatcher.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B03",
+    "B04"
+   ],
+   "started": "2026-12-21T03:09:27+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "rounds": 1,
+   "value": "I've written `/workspace/plans/bloodcount/app/web/lib/dispatcher.ts`, and it meets every completion criterion. All 10 tests pass against real PostgreSQL and the real mock-ai, across 4 runs. They show G4 gives the exact `UUUUNUUUUNUUNNNNNNNN` order, `seq` stays unique and contiguous with 8 workers picking concurrently, `fail2`/`poison`/timeouts never exceed 3 attempts, stale jobs are picked up with their original `seq`/`attempts`, and old results don't overwrite after a reset, even when ids are reused.\n\nI also wrote three supporting files, because the task description asked for them and the Dispatcher can't start without an entry point:\n- `web/lib/ai-client.ts`\n- `web/src/instrumentation.ts`\n- `web/tests/dispatcher.test.ts`\n\n`next build` passes, and the 30-item batch on the real standalone server finished in under 4 seconds. I installed `node_modules` in `web/` for testing; Docker doesn't pick it up because `.dockerignore` excludes it.",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B05.md",
+   "ended": "2026-12-21T03:18:08+07:00",
+   "duration_s": 521.3,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B02",
+     "B04"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B06 (1 ใน 14 บล็อก): API ส่งชุด ผลงาน และแก้ผล\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง API submit results items/[id]/override items/[id]/resubmit และไฟล์ภาพที่ตรวจสิทธิ์ ใช้ pg_advisory_xact_lock ตาม DESIGN 6\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/web/app/api/submit/route.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): G1 G2 G3 G6 G8 G12 ตอบรหัส HTTP ถูก · ชุดที่ปฏิเสธไม่บันทึกแถวใด · 429 มี Retry-After\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/web/db/schema.sql (ผลของ B02: Schema ฐานข้อมูล บัญชีทดสอบ และสิทธิ์)\n- /workspace/plans/bloodcount/app/web/lib/rules.ts (ผลของ B04: กติกา R1–R4 G7–G10 และโหมดบั๊ก พร้อม unit test)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/api/submit/route.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B04"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:09:27+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/bloodcount/app/web/app/api/submit/route.ts` แล้ว แต่ยังไม่ได้รันหรือคอมไพล์ เพราะยังไม่มี `node_modules` และ DB ที่รันอยู่ ผมจึงยังยืนยันเกณฑ์เสร็จไม่ได้ ตัวโค้ดเขียนครบตามข้อกำหนดทุกข้อ ได้แก่\n- **G1 G2 G3:** ตอบ 400 และไม่เขียนแถวใดลงฐานข้อมูล\n- **G6:** ใช้ `pg_advisory_xact_lock` แล้วนับ P ถ้าเกินตอบ 429 พร้อม `Retry-After`\n- **G12:** ผู้ที่ไม่ใช่ staff ตอบ 403\n\nไฟล์ที่ผมทำมีแค่ route นี้ ส่วน results, `items/[id]/override`, `items/[id]/resubmit` และ API ไฟล์ภาพ ผมไม่ได้สร้าง เพราะคำสั่งให้เขียนเฉพาะไฟล์นี้ ดังนั้น G8 ยังไม่มีโค้ดรองรับ",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B06.md",
+   "ended": "2026-12-21T03:10:02+07:00",
+   "duration_s": 35.1,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [
+     "B02",
+     "B04"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B07 (1 ใน 14 บล็อก): API รายงาน CSV telemetry health และ API ทดสอบ\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง API report report/csv telemetry health test/reset test/dispatcher ตาม DESIGN 9.3 และ 9.4\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/web/app/api/report/route.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): CSV 9 คอลัมน์ตรงลำดับและตรงกับ report-row · reset คืน seq เป็น 0 · upstream มี 2 แถว\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/web/db/schema.sql (ผลของ B02: Schema ฐานข้อมูล บัญชีทดสอบ และสิทธิ์)\n- /workspace/plans/bloodcount/app/web/lib/rules.ts (ผลของ B04: กติกา R1–R4 G7–G10 และโหมดบั๊ก พร้อม unit test)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/api/report/route.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B04"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:09:27+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/bloodcount/app/web/app/api/report/route.ts` แล้ว แต่งานยังไม่ผ่านเกณฑ์ครบ และฉันยังไม่ได้รันไฟล์นี้ เพราะเครื่องไม่มี TypeScript และยังไม่ได้ทดสอบกับ DB จริง\n\n- **ที่ทำแล้ว:** `GET /api/report?date=YYYY-MM-DD` ให้เฉพาะผู้ตรวจทาน ส่ง JSON ที่มีค่าตรงกับ `report-row` เพิ่ม `&format=csv` จะได้ CSV 9 คอลัมน์ตามลำดับ `date,unit,total,ok,warn,alert,invalid,error,ok_rate` ตัวเลขทั้งสองแบบมาจากคิวรีเดียวกัน และ `ok_rate` กับสีแดงใช้ฟังก์ชันใน `lib/report.ts` ของ B04\n- **ที่ยังไม่ผ่าน:** `reset` คืน seq เป็น 0 และ upstream มี 2 แถว เป็นงานของ `test/reset` และ `telemetry` ซึ่งยังไม่ได้เขียน เพราะคำสั่งให้เขียนเฉพาะไฟล์นี้ และ `test/reset`, `test/dispatcher`, `telemetry`, `report/csv` ต้องเป็นไฟล์ route แยกกัน ถ้าอนุญาตให้เพิ่มไฟล์พวกนี้ ฉันจะเขียนต่อ\n- **เรื่อง path:** โปรเจกต์ใช้ `web/src/app` และ `tsconfig` ชี้ `@/*` ไปที่ `./src/*` ถ้ามี `src/app` Next.js จะไม่อ่าน `web/app` ดังนั้นไฟล์ที่ path นี้จะไม่ถูกเสิร์ฟ จนกว่าจะย้ายไป `web/src/app/api/report/route.ts` (ฉันไม่ได้ย้ายให้) import ในไฟล์เป็น relative จึงย้ายได้ แต่ต้องแก้จำนวน `../`",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B07.md",
+   "ended": "2026-12-21T03:10:04+07:00",
+   "duration_s": 37.5,
+   "review": null
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [
+     "B10"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B13 (1 ใน 14 บล็อก): หน้า Live Training Dashboard และ timelapse\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง dashboard/server.py และ dashboard/timelapse.mjs ตามขั้นที่ 4 ของ ระบบหลักฐาน ในโจทย์กลาง เบลออีเมลและยอดเงินก่อนบันทึกภาพ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/dashboard/server.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): หน้าเดียวเห็นพื้นที่ภาพ Vast.ai nvidia-smi กราฟ loss และตัวชี้วัดจาก log จริง · จับภาพทุก 20 วินาทีได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/ai/train/train.py (ผลของ B10: สคริปต์ข้อมูล เทรน และวัด validation)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/server.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B10"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:11:54+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `dashboard/server.py` และ `dashboard/timelapse.mjs` ใน `/workspace/plans/bloodcount/app/dashboard/` แล้ว ผ่านเกณฑ์ครึ่งเดียว: ฝั่งเซิร์ฟเวอร์ตรวจแล้ว แต่ตัวจับภาพยังไม่ได้รัน\n\n- **ที่ตรวจแล้ว:** `server.py` ตอบหน้า dashboard ได้ (HTTP 200) และ `/api/state` ส่งข้อมูลครบเมื่อรันกับ `train-log.csv`/`val-log.csv` ปลอมและ nvidia-smi ปลอม ยังไม่ได้ลองกับ log จริงหรือบนเครื่อง Vast.ai\n- **ที่ยังไม่ได้ตรวจ:** `timelapse.mjs` ผ่านแค่ `node --check` เพราะเครื่องนี้ไม่มีโมดูล `playwright` ภาพ Vast.ai ที่เบลอ และการจับภาพทุก 20 วินาทีจึงยังไม่ได้รันจริง",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B13.md",
+   "ended": "2026-12-21T03:13:00+07:00",
+   "duration_s": 66.5,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B06",
+     "B07"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B08 (1 ใน 14 บล็อก): หน้าเว็บทุกหน้า\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้างหน้า login submit results report telemetry และกล่องแก้ผล ภาษาไทย อ่านง่าย ใช้ได้บนจอแคบ อัปเดตสถานะเองทุก 1–2 วินาที\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): 6 หน้าและกล่องแก้ผลมี data-testid และแอตทริบิวต์ครบตาม DESIGN 9.4 · 300 แถวในหน้าเดียว · build-stamp ทุกหน้า\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/web/app/api/submit/route.ts (ผลของ B06: API ส่งชุด ผลงาน และแก้ผล)\n- /workspace/plans/bloodcount/app/web/app/api/report/route.ts (ผลของ B07: API รายงาน CSV telemetry health และ API ทดสอบ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/results/page.tsx\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06",
+    "B07"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:10:05+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/bloodcount/app/web/app/results/page.tsx` แล้ว แต่ยังไม่ผ่านเกณฑ์เสร็จ เพราะยังไม่ได้ build หรือรันจริง (เครื่องไม่มี `node_modules` และ DB) ผมตรวจได้แค่ว่าสคริปต์ฝั่งเบราว์เซอร์ในหน้า parse ได้ ส่วนที่ทำตามเกณฑ์ในโค้ดแล้วมี:\n- **`data-testid` และแอตทริบิวต์:** `result-row` มีครบ 9 แอตทริบิวต์ตาม DESIGN 9.4 และกล่องแก้ผลมี `override-status`, `override-reason`, `override-submit`, `override-error`\n- **300 แถวในหน้าเดียว:** query ไม่มี LIMIT และไม่แบ่งหน้า\n- **อัปเดตอัตโนมัติ:** หน้าดึงตัวเองซ้ำทุก 2 วินาที และหยุดดึงตอนกล่องแก้ผลเปิดอยู่\n- **ภาษาไทยและจอแคบ:** เป็นภาษาไทย และบนจอแคบแถวจะเรียงเป็นการ์ด\n- **build-stamp:** ไม่ได้ใส่ในไฟล์นี้ เพราะ `src/app/layout.tsx` ของ B01 ใส่ `build-stamp` ให้ทุกหน้าอยู่แล้ว",
+   "error": "",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B08.md",
+   "ended": "2026-12-21T03:11:16+07:00",
+   "duration_s": 71.6,
+   "review": null
+  },
+  "B14": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B14",
+    "depends_on": [
+     "B05",
+     "B08",
+     "B12",
+     "B13"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/bloodcount/app",
+    "timeout": 3000,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B14 (1 ใน 14 บล็อก): รวมระบบและ smoke test\nรายละเอียดงาน: อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด รันระบบจริงด้วย docker ใน container นี้ แก้จุดที่ต่อกันไม่ได้ แล้วบันทึกผลจริงรายข้อใน SMOKE.md ห้ามเปิด BUG_MODE=1 และห้ามเขียนว่าผ่านถ้าไม่ได้รัน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/bloodcount/app/SMOKE.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose up -d --build จากโฟลเดอร์ใหม่แล้ว health ตอบ 200 · V1–V16 ใน DESIGN 9.5 ผ่าน หรือบันทึกข้อที่ไม่ผ่านตามจริง\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/bloodcount/app/web/lib/dispatcher.ts (ผลของ B05: Dispatcher: ลำดับ 4 : 1 ลองซ้ำ และกู้งานค้าง)\n- /workspace/plans/bloodcount/app/web/app/results/page.tsx (ผลของ B08: หน้าเว็บทุกหน้า)\n- /workspace/plans/bloodcount/app/ai/loadgen/loadgen.py (ผลของ B12: สคริปต์วัดชุดลับ loadgen และ failover)\n- /workspace/plans/bloodcount/app/dashboard/server.py (ผลของ B13: หน้า Live Training Dashboard และ timelapse)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B05",
+    "B08",
+    "B12",
+    "B13"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:34:17+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "error": "",
+   "value": "I wrote `/workspace/plans/bloodcount/app/SMOKE.md`, and the system meets the completion criteria. A fresh copy of the folder came up with `docker compose up -d --build` with health 200 after 56 s, and V1–V16 all passed 16/16 in real runs. V17 was not run because `BUG_MODE=1` is forbidden.",
+   "out": "/workspace/.agent-team/bloodcount-20261221-030634/out/B14.md",
+   "ended": "2026-12-21T03:38:57+07:00",
+   "duration_s": 279.7,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.4s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-21T02:58:06+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-20 02:58"
+    },
+    "week_pct": 0,
+    "plan": "free"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-21T03:34:14+07:00",
+    "source": "/usage",
+    "session_pct": 65,
+    "session_resets": "",
+    "week_pct": 31,
+    "week_resets": ""
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.4s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-21T03:34:16+07:00",
+    "source": "/usage",
+    "session_pct": 23,
+    "session_resets": "",
+    "week_pct": 8,
+    "week_resets": ""
+   },
+   "unusable": null,
+   "stop_reason": null
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}

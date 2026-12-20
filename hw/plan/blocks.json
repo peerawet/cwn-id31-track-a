@@ -1,0 +1,207 @@
+{
+  "goal": "สร้างระบบ BloodCount (แทร็ก A ข้อ 9 · ป้ายเครื่อง hw-31a-xg9wnl): เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน YOLO11s เปิดบริการบน 2 GPU วัดผล และเก็บหลักฐาน",
+  "name": "bloodcount",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "โครงโปรเจกต์ Docker Compose และ Next.js",
+      "size": "S",
+      "depends_on": [],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "docker-compose.yml",
+      "done": "docker compose config ผ่าน มี service web db nginx mock-ai-0 mock-ai-1 และ .env.example เป็นโหมดจำลองครบทุกค่าใน DESIGN 9.1",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง docker-compose.yml .env.example web/Dockerfile web/package.json (Next.js + TypeScript + pg) web/tsconfig.json logs/.gitkeep และโครงหน้าเปล่า เว็บพอร์ต 3430 ให้ build ใน image ไม่ใช้ dev server ยังไม่ต้องเขียน mock-ai nginx หรือ logic",
+      "timeout": 1800
+    },
+    {
+      "id": "B02",
+      "title": "Schema ฐานข้อมูล บัญชีทดสอบ และสิทธิ์",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/db/schema.sql",
+      "done": "schema ครบตาม ER · seed 4 บัญชีแบบรันซ้ำได้ · รหัสผ่านเก็บเป็น hash · requireRole ตรวจบทบาทที่เซิร์ฟเวอร์",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง web/db/schema.sql web/db/init.ts web/lib/db.ts web/lib/auth.ts และ API login logout ตาม DESIGN 2 8 และ 9.2",
+      "timeout": 1800
+    },
+    {
+      "id": "B03",
+      "title": "mock-ai และ NGINX โหมดจำลอง",
+      "size": "S",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "mock-ai/server.py",
+      "done": "mock ตอบตามชื่อไฟล์ รวม poison และ fail2 · nginx -t ผ่าน · คำขอไม่มี key ได้ 401",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง mock-ai/server.py mock-ai/Dockerfile nginx/nginx.conf (template แทนค่า key ตอนเปิด container) ตาม DESIGN 5 และ 9.3 ใช้ Python stdlib ล็อกรูปแบบ hw ที่ logs/nginx_access.log",
+      "timeout": 1800
+    },
+    {
+      "id": "B04",
+      "title": "กติกา R1–R4 G7–G10 และโหมดบั๊ก พร้อม unit test",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/lib/rules.ts",
+      "done": "unit test ผ่านทุกค่าขอบใน TEST-DATA.md เมื่อ BUG_MODE=0",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง web/lib/rules.ts (toAnswer decide limits) web/lib/report.ts (อัตราปกติ สีแดง วันตาม Asia/Bangkok) และ web/tests/*.test.ts อ่านค่าขอบจาก /workspace/ref/a/docs/TEST-DATA.md และสเปกของโหมดบั๊กจาก /workspace/ref/a/docs/BUGS-SECRET.md ห้ามเขียนเนื้อหาของ BUGS-SECRET ลงคำตอบ board หรือ comment",
+      "timeout": 1800
+    },
+    {
+      "id": "B05",
+      "title": "Dispatcher: ลำดับ 4 : 1 ลองซ้ำ และกู้งานค้าง",
+      "size": "L",
+      "depends_on": [
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "skill": "review",
+      "difficulty": 3,
+      "output": "web/lib/dispatcher.ts",
+      "done": "G4 G5 ถูกตาม DESIGN 6 · seq ไม่ซ้ำแม้ 8 worker · attempts ไม่เกิน 3 · งานค้างถูกหยิบต่อ · reset แล้วผลเก่าไม่เขียนทับ",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง web/lib/dispatcher.ts web/lib/ai-client.ts และ test กับ PostgreSQL จริง บันทึก X-Request-Id และ X-Upstream ตามที่ได้รับ แยกหลายที่อยู่ที่คั่นด้วยจุลภาคสำหรับ telemetry",
+      "timeout": 2400,
+      "worker": "yolo",
+      "max_rounds": 2
+    },
+    {
+      "id": "B06",
+      "title": "API ส่งชุด ผลงาน และแก้ผล",
+      "size": "M",
+      "depends_on": [
+        "B02",
+        "B04"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/app/api/submit/route.ts",
+      "done": "G1 G2 G3 G6 G8 G12 ตอบรหัส HTTP ถูก · ชุดที่ปฏิเสธไม่บันทึกแถวใด · 429 มี Retry-After",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง API submit results items/[id]/override items/[id]/resubmit และไฟล์ภาพที่ตรวจสิทธิ์ ใช้ pg_advisory_xact_lock ตาม DESIGN 6",
+      "timeout": 1800
+    },
+    {
+      "id": "B07",
+      "title": "API รายงาน CSV telemetry health และ API ทดสอบ",
+      "size": "M",
+      "depends_on": [
+        "B02",
+        "B04"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/app/api/report/route.ts",
+      "done": "CSV 9 คอลัมน์ตรงลำดับและตรงกับ report-row · reset คืน seq เป็น 0 · upstream มี 2 แถว",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง API report report/csv telemetry health test/reset test/dispatcher ตาม DESIGN 9.3 และ 9.4",
+      "timeout": 1800
+    },
+    {
+      "id": "B08",
+      "title": "หน้าเว็บทุกหน้า",
+      "size": "M",
+      "depends_on": [
+        "B06",
+        "B07"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/app/results/page.tsx",
+      "done": "6 หน้าและกล่องแก้ผลมี data-testid และแอตทริบิวต์ครบตาม DESIGN 9.4 · 300 แถวในหน้าเดียว · build-stamp ทุกหน้า",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้างหน้า login submit results report telemetry และกล่องแก้ผล ภาษาไทย อ่านง่าย ใช้ได้บนจอแคบ อัปเดตสถานะเองทุก 1–2 วินาที",
+      "timeout": 1800
+    },
+    {
+      "id": "B09",
+      "title": "ตัดสินค่าเทรน: imgsz epoch และ augmentation",
+      "size": "S",
+      "depends_on": [],
+      "skill": "debate",
+      "difficulty": 2,
+      "output": "ai/train/DECISION.md",
+      "done": "เลือกค่าชุดเดียว มีเหตุผลจากขนาดข้อมูล 255 ภาพ · epoch ≥ 10 · จบใน 60 นาที",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด เลือก imgsz epochs batch augmentation และวิธีเลือก conf_threshold จาก validation สำหรับ YOLO11s บน RTX 3090 ตัวชี้วัดคือ status_agreement ซึ่งขึ้นกับจำนวน WBC และ Platelets อ้างอิง /workspace/ref/03_week03/02_VastAi_Application/lab1_yolo",
+      "timeout": 1800
+    },
+    {
+      "id": "B10",
+      "title": "สคริปต์ข้อมูล เทรน และวัด validation",
+      "size": "M",
+      "depends_on": [
+        "B09"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "ai/train/train.py",
+      "done": "ทดลองบน CPU กับข้อมูลสังเคราะห์ 1–2 epoch แล้วได้ไฟล์ log ครบตาม schema · split.json 255 และ 73 · ไม่แตะ Test Set",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง ai/train/prepare.py train.py validate.py: SEED จาก nonce xg9wnlaprsnn · train-log.csv 1 บรรทัดต่อ step · val-log.csv · baseline.pt หลังจบ epoch ที่ 3 · หยุดเองก่อน 55 นาที · เลือก conf_threshold จาก validation · model-card.json และ DATA-CARD.md สร้างจากค่าจริงเท่านั้น",
+      "timeout": 1800
+    },
+    {
+      "id": "B11",
+      "title": "GPU serving: FastAPI micro-batching และ NGINX",
+      "size": "M",
+      "depends_on": [],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "ai/serve/server.py",
+      "done": "ทดลองด้วยโมเดลปลอมบน CPU แล้ว /predict ตอบตาม contract · nginx -t ผ่านทั้ง c1 c2 c3",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง ai/serve/server.py cluster.sh nginx.conf nginx_c1.conf nginx_c2.conf พอร์ต 8101–8104 และ 8201–8204 อ้างอิง /workspace/ref/03_week03/02_VastAi_Application/lab6_microbatch_lb/code_reference มีคำสั่งสลับ baseline กับ trained และหยุดเฉพาะกลุ่ม GPU 1",
+      "timeout": 1800
+    },
+    {
+      "id": "B12",
+      "title": "สคริปต์วัดชุดลับ loadgen และ failover",
+      "size": "M",
+      "depends_on": [
+        "B11"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "ai/loadgen/loadgen.py",
+      "done": "ทดลองกับ server ปลอมแล้ว summary.json ตรงกับที่คำนวณซ้ำจาก loadgen_raw.jsonl · ORDER ตรงสูตร",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง ai/eval/run_eval.py ai/loadgen/loadgen.py failover.py summarize.py ตามหัวข้อ การวัด Serving และ schema ในโจทย์กลาง SLO p95 ≤ 500 ms error < 1% ห้ามส่งซ้ำและห้ามแต่งค่า",
+      "timeout": 1800
+    },
+    {
+      "id": "B13",
+      "title": "หน้า Live Training Dashboard และ timelapse",
+      "size": "S",
+      "depends_on": [
+        "B10"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "dashboard/server.py",
+      "done": "หน้าเดียวเห็นพื้นที่ภาพ Vast.ai nvidia-smi กราฟ loss และตัวชี้วัดจาก log จริง · จับภาพทุก 20 วินาทีได้",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด สร้าง dashboard/server.py และ dashboard/timelapse.mjs ตามขั้นที่ 4 ของ ระบบหลักฐาน ในโจทย์กลาง เบลออีเมลและยอดเงินก่อนบันทึกภาพ",
+      "timeout": 1800
+    },
+    {
+      "id": "B14",
+      "title": "รวมระบบและ smoke test",
+      "size": "M",
+      "depends_on": [
+        "B05",
+        "B08",
+        "B12",
+        "B13"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "SMOKE.md",
+      "done": "docker compose up -d --build จากโฟลเดอร์ใหม่แล้ว health ตอบ 200 · V1–V16 ใน DESIGN 9.5 ผ่าน หรือบันทึกข้อที่ไม่ผ่านตามจริง",
+      "detail": "อ่าน /workspace/ref/a/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด รันระบบจริงด้วย docker ใน container นี้ แก้จุดที่ต่อกันไม่ได้ แล้วบันทึกผลจริงรายข้อใน SMOKE.md ห้ามเปิด BUG_MODE=1 และห้ามเขียนว่าผ่านถ้าไม่ได้รัน",
+      "timeout": 3000,
+      "exclusive": true
+    }
+  ]
+}

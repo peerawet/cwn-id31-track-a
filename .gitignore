@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+__pycache__/
+hidden_eval/
+*.pt
+*.safetensors
+adapter.tar.gz
+storage-state*.json
+hw/app/logs/*
+!hw/app/logs/.gitkeep
