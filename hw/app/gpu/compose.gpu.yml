@@ -1,0 +1,27 @@
+# GPU mode for the C1 scene (used only with the rented machine):
+#   docker compose -f docker-compose.yml -f gpu/compose.gpu.yml --env-file ~/.config/cwn-hw/gpu-a.env up -d --build db web tunnel
+# `tunnel` = ssh -L inside the compose network, so `web` reaches the rented machine's NGINX at http://tunnel:8080.
+# The env file (outside the repo, mode 600) holds AI_API_KEY · VAST_INSTANCE_ID · SSH_HOST · SSH_PORT · GIT_COMMIT.
+services:
+  tunnel:
+    image: alpine:3.20
+    command: sh -c "apk add -q --no-cache openssh-client && cp /key/id_ed25519 /root/k && chmod 600 /root/k &&
+      exec ssh -N -i /root/k -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=20 -o ExitOnForwardFailure=yes
+      -p $${SSH_PORT} -L 0.0.0.0:8080:127.0.0.1:8080 root@$${SSH_HOST}"
+    environment:
+      SSH_HOST: ${SSH_HOST:?}
+      SSH_PORT: ${SSH_PORT:?}
+    volumes:
+      - ${SSH_KEY_DIR:?}:/key:ro
+    expose:
+      - "8080"
+    restart: unless-stopped
+  web:
+    environment:
+      AI_MODE: gpu
+      AI_BASE_URL: http://tunnel:8080
+      AI_API_KEY: ${AI_API_KEY:?}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:?}
+      ENABLE_TEST_API: "0"
+    depends_on:
+      - tunnel

@@ -47,7 +47,8 @@ async function shootVast(ctx) {
   const page = await ctx.newPage();
   try {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto(vastUrl, { waitUntil: 'networkidle', timeout: 25000 });
+    await page.goto(vastUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });   // the Vast page never reaches networkidle (live polling)
+    await page.waitForTimeout(6000);
     await page.addStyleTag({ content: BLUR_CSS });
     await page.evaluate(BLUR_JS);
     const tmp = vastImg + '.tmp';
@@ -60,7 +61,7 @@ async function shootVast(ctx) {
 const browser = await chromium.launch();
 const dash = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
 const vastCtx = process.env.VAST_STORAGE_STATE
-  ? await browser.newContext({ storageState: process.env.VAST_STORAGE_STATE, viewport: { width: 1280, height: 720 } }) : null;
+  ? await browser.newContext({ bypassCSP: true, storageState: process.env.VAST_STORAGE_STATE, viewport: { width: 1280, height: 720 } }) : null;
 
 let n = 0;
 const next = () => Date.now() + interval;

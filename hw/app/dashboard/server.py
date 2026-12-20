@@ -95,6 +95,13 @@ def eval_summary():
 
 
 def commit_sha():
+    f = os.environ.get("DASH_SHA_FILE")   # local mirror: line 1 = phase, line 2 = sha of ~/evidence on the machine
+    if f:
+        try:
+            lines = Path(f).read_text().split()
+            return lines[1] if len(lines) > 1 else "-"
+        except Exception:
+            return "-"
     try:
         return subprocess.run(["git", "-C", str(EVIDENCE), "rev-parse", "--short", "HEAD"],
                               capture_output=True, text=True, timeout=2).stdout.strip() or "-"
