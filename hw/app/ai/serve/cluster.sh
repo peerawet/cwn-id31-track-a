@@ -17,7 +17,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 RUN=${RUN_DIR:-$HERE/runtime}; LOGS=$RUN/logs; MODELS_DIR=${MODELS_DIR:-$HERE/models}
 STATE=$RUN/cluster.state; KEYFILE=$RUN/api_key.env; READY_TIMEOUT=${READY_TIMEOUT:-600}
 PY=${PYTHON:-python3}; NGINX=${NGINX_BIN:-nginx}
-mkdir -p "$LOGS"
+mkdir -p "$LOGS" /root/hw/results/serving
 say() { echo "[cluster] $*"; }
 die() { echo "[cluster] ERROR: $*" >&2; exit 1; }
 port_of() { echo $(( 8000 + 100 * ($1 + 1) + $2 )); }          # port_of <gpu> <k>
@@ -103,7 +103,7 @@ cmd_up() {
   esac
   case "$per" in ''|*[!0-9]*) die "--per-gpu must be 1..4";; esac
   [ "$per" -ge 1 ] && [ "$per" -le 4 ] || die "--per-gpu must be 1..4"
-  if [ "$model" != fake ]; then
+  if [ "$model" != fake ] && [ "${ALLOW_CPU:-0}" != 1 ]; then   # ALLOW_CPU=1: CPU rehearsal only
     local have; have=$(nvidia-smi --query-gpu=index --format=csv,noheader 2>/dev/null | wc -l)
     [ "$gpus" -le "$have" ] || die "config $config needs $gpus GPU(s), machine has $have"
   fi
