@@ -119,7 +119,7 @@ fetch)
   mkdir -p "$CFG/release-$TRACK"; scp -q -P "$PORT" "${SSHO[@]}" "root@$HOST:hw/results/train/weights/*.pt" "$CFG/release-$TRACK/"
   ls -l "$CFG/release-$TRACK";;
 destroy)
-  load_st; vast destroy instance "$ID"; sleep 20
+  load_st; vast destroy instance "$ID" -y; sleep 20
   { date -u +%Y-%m-%dT%H:%M:%SZ; vast show instances; } > "$CFG/instances_empty.txt"; cat "$CFG/instances_empty.txt"
   mv "$ST" "$ST.destroyed";;
 web-gpu)

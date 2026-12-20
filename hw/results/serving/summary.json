@@ -1,0 +1,289 @@
+{
+  "slo": {
+    "p95_ms": 500.0,
+    "error_rate_pct_lt": 1.0
+  },
+  "c1": {
+    "capacity": 16,
+    "levels": [
+      {
+        "n": 1,
+        "run": 1,
+        "requests": 3038,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 50.6333,
+        "p95_ms": 21.0,
+        "pass": true
+      },
+      {
+        "n": 2,
+        "run": 1,
+        "requests": 3414,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 56.9,
+        "p95_ms": 44.0,
+        "pass": true
+      },
+      {
+        "n": 4,
+        "run": 1,
+        "requests": 3354,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 55.9,
+        "p95_ms": 75.0,
+        "pass": true
+      },
+      {
+        "n": 8,
+        "run": 1,
+        "requests": 3372,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 56.2,
+        "p95_ms": 186.0,
+        "pass": true
+      },
+      {
+        "n": 16,
+        "run": 1,
+        "requests": 3211,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 53.5167,
+        "p95_ms": 362.0,
+        "pass": true
+      },
+      {
+        "n": 32,
+        "run": 1,
+        "requests": 3505,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 58.4167,
+        "p95_ms": 592.0,
+        "pass": false
+      },
+      {
+        "n": 48,
+        "run": 1,
+        "requests": 3511,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 58.5167,
+        "p95_ms": 930.0,
+        "pass": false
+      }
+    ]
+  },
+  "c2": {
+    "capacity": 64,
+    "levels": [
+      {
+        "n": 1,
+        "run": 1,
+        "requests": 2161,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 36.0167,
+        "p95_ms": 31.0,
+        "pass": true
+      },
+      {
+        "n": 2,
+        "run": 1,
+        "requests": 4590,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 76.5,
+        "p95_ms": 27.0,
+        "pass": true
+      },
+      {
+        "n": 4,
+        "run": 1,
+        "requests": 7736,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 128.9333,
+        "p95_ms": 33.0,
+        "pass": true
+      },
+      {
+        "n": 8,
+        "run": 1,
+        "requests": 10304,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 171.7333,
+        "p95_ms": 51.0,
+        "pass": true
+      },
+      {
+        "n": 16,
+        "run": 1,
+        "requests": 11600,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 193.3333,
+        "p95_ms": 92.0,
+        "pass": true
+      },
+      {
+        "n": 32,
+        "run": 1,
+        "requests": 13476,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 224.6,
+        "p95_ms": 153.0,
+        "pass": true
+      },
+      {
+        "n": 48,
+        "run": 1,
+        "requests": 13088,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 218.1333,
+        "p95_ms": 310.0,
+        "pass": true
+      },
+      {
+        "n": 64,
+        "run": 1,
+        "requests": 13280,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 221.3333,
+        "p95_ms": 384.0,
+        "pass": true
+      },
+      {
+        "n": 96,
+        "run": 1,
+        "requests": 13396,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 223.2667,
+        "p95_ms": 535.0,
+        "pass": false
+      },
+      {
+        "n": 128,
+        "run": 1,
+        "requests": 12672,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 211.2,
+        "p95_ms": 735.0,
+        "pass": false
+      }
+    ]
+  },
+  "c3": {
+    "capacity": 256,
+    "levels": [
+      {
+        "n": 1,
+        "run": 1,
+        "requests": 1390,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 23.1667,
+        "p95_ms": 49.0,
+        "pass": true
+      },
+      {
+        "n": 2,
+        "run": 1,
+        "requests": 2794,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 46.5667,
+        "p95_ms": 45.0,
+        "pass": true
+      },
+      {
+        "n": 4,
+        "run": 1,
+        "requests": 5528,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 92.1333,
+        "p95_ms": 49.0,
+        "pass": true
+      },
+      {
+        "n": 8,
+        "run": 1,
+        "requests": 15731,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 262.1833,
+        "p95_ms": 34.0,
+        "pass": true
+      },
+      {
+        "n": 16,
+        "run": 1,
+        "requests": 23828,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 397.1333,
+        "p95_ms": 61.0,
+        "pass": true
+      },
+      {
+        "n": 32,
+        "run": 1,
+        "requests": 30201,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 503.35,
+        "p95_ms": 79.0,
+        "pass": true
+      },
+      {
+        "n": 48,
+        "run": 1,
+        "requests": 35689,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 594.8167,
+        "p95_ms": 90.0,
+        "pass": true
+      },
+      {
+        "n": 64,
+        "run": 1,
+        "requests": 38917,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 648.6167,
+        "p95_ms": 106.0,
+        "pass": true
+      },
+      {
+        "n": 96,
+        "run": 1,
+        "requests": 42388,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 706.4667,
+        "p95_ms": 141.0,
+        "pass": true
+      },
+      {
+        "n": 128,
+        "run": 1,
+        "requests": 44029,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 733.8167,
+        "p95_ms": 179.0,
+        "pass": true
+      },
+      {
+        "n": 192,
+        "run": 1,
+        "requests": 46027,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 767.1167,
+        "p95_ms": 255.0,
+        "pass": true
+      },
+      {
+        "n": 256,
+        "run": 1,
+        "requests": 45396,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 756.6,
+        "p95_ms": 345.0,
+        "pass": true
+      }
+    ]
+  },
+  "failover": {
+    "n_users": 128,
+    "errors_0_30": 0,
+    "errors_30_40": 0,
+    "errors_40_90": 0,
+    "pass": true
+  }
+}
