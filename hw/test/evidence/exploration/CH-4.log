@@ -1,0 +1,243 @@
+# CH-4 · 2026-12-21T04:16:42Z · http://127.0.0.1:3430
+$ playwright-cli open http://127.0.0.1:3430/login
+    ### Browser `ex` opened with pid 142443.
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r1
+$ POST /api/test/reset -> {"ok":true}
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r2
+$ playwright-cli fill [data-testid=login-username] staff1
+    await page.locator('[data-testid=login-username]').fill('staff1');
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+    await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r3
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/submit | login-error="
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r4
+$ playwright-cli click [data-testid=submit-files]
+    await page.locator('[data-testid=submit-files]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    ### Modal state
+    - [File chooser]: can be handled by upload
+    ### Snapshot
+$ playwright-cli upload /tmp/tmp.iENcWAvuA4/r11_w2_p1.jpg /tmp/tmp.iENcWAvuA4/r11_w1_p1.jpg
+    await fileChooser.setFiles(["/tmp/tmp.iENcWAvuA4/r11_w2_p1.jpg","/tmp/tmp.iENcWAvuA4/r11_w1_p1.jpg"])
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r5
+    ### Snapshot changes since r4
+    - - generic [active] [ref=f3e1]:
+    + - generic [ref=f3e1]:
+        - main [ref=f3e9]:
+          - generic [ref=f3e12]:
+            - generic [ref=f3e13]:
+    -         - button "ไฟล์ภาพ" [ref=f3e14]
+    +         - button "ไฟล์ภาพ" [active] [ref=f3e14]
+$ playwright-cli click [data-testid=submit-send]
+    await page.locator('[data-testid=submit-send]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r6
+    ### Snapshot changes since r5
+    - - generic [ref=f3e1]:
+    + - generic [active] [ref=f3e1]:
+        - main [ref=f3e9]:
+          - generic [ref=f3e12]:
+            - generic [ref=f3e13]:
+    -         - button "ไฟล์ภาพ" [active] [ref=f3e14]
+    +         - button "ไฟล์ภาพ" [ref=f3e14]
+            ...
+    +       - status [ref=f3e22]: รับแล้ว 2 รายการ · ชุดที่ 88
+$ playwright-cli eval () => 'submit-ok=' + (document.querySelector('[data-testid=submit-ok]')?.textContent||'') + ' | submit-error=' + (document.querySelector('[data-testid=submit-error]')?.textContent||'')
+    ### Result
+    "submit-ok=รับแล้ว 2 รายการ · ชุดที่ 88 | submit-error="
+    await page.evaluate('() => \'submit-ok=\' + (document.querySelector(\'[data-testid=submit-ok]\')?.textContent||\'\') + \' | submit-error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r7
+$ playwright-cli fill [data-testid=login-username] reviewer1
+    await page.locator('[data-testid=login-username]').fill('reviewer1');
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+    await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    ### Snapshot r8
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/results | login-error="
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/results
+    await page.goto('http://127.0.0.1:3430/results');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    ### Snapshot r9
+$ playwright-cli eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r => r.dataset.item+':'+r.dataset.status+':orig='+r.dataset.originalStatus+':seq='+r.dataset.seq+':att='+r.dataset.attempts).join(' | ') || '(no rows)'
+    ### Result
+    "r11_w1_p1.jpg:OK:orig=OK:seq=2:att=1 | r11_w2_p1.jpg:WARN:orig=WARN:seq=1:att=1"
+    await page.evaluate('() => [...document.querySelectorAll(\'[data-testid=result-row]\')].map(r => r.dataset.item+\':\'+r.dataset.status+\':orig=\'+r.dataset.originalStatus+\':seq=\'+r.dataset.seq+\':att=\'+r.dataset.attempts).join(\' | \') || \'(no rows)\'');
+$ playwright-cli click [data-testid=result-row][data-status=WARN] [data-testid=override-open]
+    await page.locator('[data-testid=result-row][data-status=WARN] [data-testid=override-open]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    ### Snapshot r10
+    ### Snapshot changes since r9
+    - - generic [active] [ref=f6e1]:
+    + - generic [ref=f6e1]:
+        - main [ref=f6e9]:
+          ...
+    +     - dialog "แก้ผลรายการ r11_w2_p1.jpg" [ref=f6e75]:
+    +       - generic [ref=f6e76]:
+    +         - heading "แก้ผลรายการ r11_w2_p1.jpg" [level=2] [ref=f6e77]
+    +         - generic [ref=f6e78]: สถานะใหม่
+    +         - combobox "สถานะใหม่" [active] [ref=f6e79]:
+    +           - option "OK · ปกติ"
+    +           - option "WARN · เฝ้าระวัง" [selected]
+    +           - option "ALERT · เตือน"
+    +           - option "INVALID · ภาพใช้ไม่ได้"
+    +         - generic [ref=f6e80]: เหตุผล (อย่างน้อย 10 ตัวอักษร)
+    +         - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f6e81]
+    +         - generic [ref=f6e82]:
+    +           - button "บันทึก" [ref=f6e83] [cursor=pointer]
+    +           - button "ยกเลิก" [ref=f6e84] [cursor=pointer]
+$ playwright-cli select [data-testid=override-status] OK
+    await page.locator('[data-testid=override-status]').selectOption('OK');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    ### Snapshot r11
+    ### Snapshot changes since r10
+      - generic [ref=f6e1]:
+        - main [ref=f6e9]:
+          - dialog "แก้ผลรายการ r11_w2_p1.jpg" [ref=f6e75]:
+            - generic [ref=f6e76]:
+              - combobox "สถานะใหม่" [active] [ref=f6e79]:
+    -           - option "OK · ปกติ"
+    -           - option "WARN · เฝ้าระวัง" [selected]
+    +           - option "OK · ปกติ" [selected]
+    +           - option "WARN · เฝ้าระวัง"
+$ playwright-cli fill [data-testid=override-reason]           
+    await page.locator('[data-testid=override-reason]').fill('          ');
+$ playwright-cli click [data-testid=override-submit]
+    await page.locator('[data-testid=override-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    - Console: 1 errors, 0 warnings
+    ### Snapshot r12
+    ### Snapshot changes since r11
+    - - generic [ref=f6e1]:
+    + - generic [active] [ref=f6e1]:
+        - main [ref=f6e9]:
+          - dialog "แก้ผลรายการ r11_w2_p1.jpg" [ref=f6e75]:
+            - generic [ref=f6e76]:
+    -         - combobox "สถานะใหม่" [active] [ref=f6e79]:
+    +         - combobox "สถานะใหม่" [ref=f6e79]:
+              ...
+    +         - alert [ref=f6e85]: เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร
+    ### Events
+    - New console entries: .playwright-cli/console-2026-12-21T04-17-02-477Z.log#L1
+$ playwright-cli eval () => 'เหตุผลช่องว่าง 10 ตัว: override-error=' + document.querySelector('[data-testid=override-error]').textContent
+    ### Result
+    "เหตุผลช่องว่าง 10 ตัว: override-error=เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร"
+    await page.evaluate('() => \'เหตุผลช่องว่าง 10 ตัว: override-error=\' + document.querySelector(\'[data-testid=override-error]\').textContent');
+$ playwright-cli fill [data-testid=override-reason] ตรวจซ้ำแล้ว
+    await page.locator('[data-testid=override-reason]').fill('ตรวจซ้ำแล้ว');
+$ playwright-cli click [data-testid=override-submit]
+    await page.locator('[data-testid=override-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    - Console: 1 errors, 0 warnings
+    ### Snapshot r13
+$ playwright-cli eval () => 'เหตุผล "ตรวจซ้ำแล้ว" (JS length ' + 'ตรวจซ้ำแล้ว'.length + ', ตัวที่เห็น ' + [...new Intl.Segmenter('th',{granularity:'grapheme'}).segment('ตรวจซ้ำแล้ว')].length + '): override-error=' + document.querySelector('[data-testid=override-error]').textContent
+    ### Result
+    "เหตุผล \"ตรวจซ้ำแล้ว\" (JS length 11, ตัวที่เห็น 8): override-error="
+    await page.evaluate('() => \'เหตุผล "ตรวจซ้ำแล้ว" (JS length \' + \'ตรวจซ้ำแล้ว\'.length + \', ตัวที่เห็น \' + [...new Intl.Segmenter(\'th\',{granularity:\'grapheme\'}).segment(\'ตรวจซ้ำแล้ว\')].length + \'): override-error=\' + document.querySelector(\'[data-testid=override-error]\').textContent');
+$ playwright-cli goto http://127.0.0.1:3430/results
+    await page.goto('http://127.0.0.1:3430/results');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    ### Snapshot r14
+$ playwright-cli eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r => r.dataset.item+':'+r.dataset.status+':orig='+r.dataset.originalStatus+':seq='+r.dataset.seq+':att='+r.dataset.attempts).join(' | ') || '(no rows)'
+    ### Result
+    "r11_w1_p1.jpg:OK:orig=OK:seq=2:att=1 | r11_w2_p1.jpg:OK:orig=WARN:seq=1:att=1"
+    await page.evaluate('() => [...document.querySelectorAll(\'[data-testid=result-row]\')].map(r => r.dataset.item+\':\'+r.dataset.status+\':orig=\'+r.dataset.originalStatus+\':seq=\'+r.dataset.seq+\':att=\'+r.dataset.attempts).join(\' | \') || \'(no rows)\'');
+$ playwright-cli goto http://127.0.0.1:3430/report
+    await page.goto('http://127.0.0.1:3430/report');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/report
+    - Page Title: BloodCount
+    ### Snapshot r15
+$ playwright-cli eval () => [...document.querySelectorAll('[data-testid=report-row]')].map(r => r.dataset.unit+' rate='+r.dataset.okRate+' alert='+r.dataset.alert+' total='+r.dataset.total).join(' | ') + ' | date=' + document.querySelector('[data-testid=report-date]').value
+    ### Result
+    "U1 rate=100.0 alert=none total=2 | U2 rate=NA alert=none total=0 | date=2026-12-21"
+    await page.evaluate('() => [...document.querySelectorAll(\'[data-testid=report-row]\')].map(r => r.dataset.unit+\' rate=\'+r.dataset.okRate+\' alert=\'+r.dataset.alert+\' total=\'+r.dataset.total).join(\' | \') + \' | date=\' + document.querySelector(\'[data-testid=report-date]\').value');
+$ playwright-cli fill [data-testid=report-date] 2026-12-20
+    await page.locator('[data-testid=report-date]').fill('2026-12-20');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/report?date=2026-12-20
+    - Page Title: BloodCount
+$ playwright-cli eval () => 'เปลี่ยนวันเป็น 2026-12-20: ' + location.search + ' | ' + [...document.querySelectorAll('[data-testid=report-row]')].map(r => r.dataset.unit+' rate='+r.dataset.okRate+' total='+r.dataset.total).join(' | ')
+    ### Result
+    "เปลี่ยนวันเป็น 2026-12-20: ?date=2026-12-20 | U1 rate=NA total=0 | U2 rate=NA total=0"
+    await page.evaluate('() => \'เปลี่ยนวันเป็น 2026-12-20: \' + location.search + \' | \' + [...document.querySelectorAll(\'[data-testid=report-row]\')].map(r => r.dataset.unit+\' rate=\'+r.dataset.okRate+\' total=\'+r.dataset.total).join(\' | \')');
+$ playwright-cli goto http://127.0.0.1:3430/report?date=2099-01-01
+    await page.goto('http://127.0.0.1:3430/report?date=2099-01-01');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/report?date=2099-01-01
+    - Page Title: BloodCount
+    ### Snapshot r16
+$ playwright-cli eval () => 'วันอนาคต: ' + [...document.querySelectorAll('[data-testid=report-row]')].map(r => r.dataset.unit+' rate='+r.dataset.okRate+' total='+r.dataset.total).join(' | ')
+    ### Result
+    "วันอนาคต: U1 rate=NA total=0 | U2 rate=NA total=0"
+    await page.evaluate('() => \'วันอนาคต: \' + [...document.querySelectorAll(\'[data-testid=report-row]\')].map(r => r.dataset.unit+\' rate=\'+r.dataset.okRate+\' total=\'+r.dataset.total).join(\' | \')');
+$ playwright-cli goto http://127.0.0.1:3430/report?date=not-a-date
+    await page.goto('http://127.0.0.1:3430/report?date=not-a-date');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/report?date=not-a-date
+    - Page Title: BloodCount
+    ### Snapshot r17
+$ playwright-cli eval () => 'วันที่ผิดรูปแบบ: ' + document.title + ' | ' + (document.querySelector('[data-testid=report-date]')?.value||'(ไม่มีช่องวันที่)')
+    ### Result
+    "วันที่ผิดรูปแบบ: BloodCount | 2026-12-21"
+    await page.evaluate('() => \'วันที่ผิดรูปแบบ: \' + document.title + \' | \' + (document.querySelector(\'[data-testid=report-date]\')?.value||\'(ไม่มีช่องวันที่)\')');
+$ playwright-cli screenshot --filename=/home/peera/cwn-id31-track-a/hw/test/evidence/exploration/CH-4.png
+    ### Result
+    - [Screenshot of viewport](../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-4.png)
+    // Screenshot viewport and save it as ../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-4.png
+    await page.screenshot({
+      path: '../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-4.png',
+      scale: 'css',
+      type: 'png'
+    });

@@ -1,0 +1,316 @@
+# CH-2 · 2026-12-21T04:15:36Z · http://127.0.0.1:3430
+$ playwright-cli open http://127.0.0.1:3430/login
+    ### Browser `ex` opened with pid 140435.
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r1
+$ POST /api/test/reset -> {"ok":true}
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r2
+$ playwright-cli fill [data-testid=login-username] staff1
+    await page.locator('[data-testid=login-username]').fill('staff1');
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+    await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r3
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/submit | login-error="
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r4
+$ playwright-cli click [data-testid=submit-send]
+    await page.locator('[data-testid=submit-send]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    - Console: 1 errors, 0 warnings
+    ### Snapshot r5
+    ### Snapshot changes since r4
+      - generic [active] [ref=f3e1]:
+        - main [ref=f3e9]:
+          - generic [ref=f3e12]:
+            ...
+    +       - alert [ref=f3e22]: ต้องเลือกอย่างน้อย 1 ไฟล์
+    ### Events
+    - New console entries: .playwright-cli/console-2026-12-21T04-15-42-579Z.log#L1
+$ playwright-cli eval () => 'ชุดว่าง: submit-error=' + document.querySelector('[data-testid=submit-error]').textContent
+    ### Result
+    "ชุดว่าง: submit-error=ต้องเลือกอย่างน้อย 1 ไฟล์"
+    await page.evaluate('() => \'ชุดว่าง: submit-error=\' + document.querySelector(\'[data-testid=submit-error]\').textContent');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r6
+$ playwright-cli click [data-testid=submit-files]
+    await page.locator('[data-testid=submit-files]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    ### Modal state
+    - [File chooser]: can be handled by upload
+    ### Snapshot
+$ playwright-cli upload /tmp/tmp.iENcWAvuA4/fake.jpg
+    await fileChooser.setFiles(["/tmp/tmp.iENcWAvuA4/fake.jpg"])
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r7
+    ### Snapshot changes since r6
+    - - generic [active] [ref=f4e1]:
+    + - generic [ref=f4e1]:
+        - main [ref=f4e9]:
+          - generic [ref=f4e12]:
+            - generic [ref=f4e13]:
+    -         - button "ไฟล์ภาพ" [ref=f4e14]
+    +         - button "ไฟล์ภาพ" [active] [ref=f4e14]
+$ playwright-cli click [data-testid=submit-send]
+    await page.locator('[data-testid=submit-send]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r8
+    ### Snapshot changes since r7
+    - - generic [ref=f4e1]:
+    + - generic [active] [ref=f4e1]:
+        - main [ref=f4e9]:
+          - generic [ref=f4e12]:
+            - generic [ref=f4e13]:
+    -         - button "ไฟล์ภาพ" [active] [ref=f4e14]
+    +         - button "ไฟล์ภาพ" [ref=f4e14]
+            ...
+    +       - status [ref=f4e22]: รับแล้ว 1 รายการ · ชุดที่ 83
+$ playwright-cli eval () => 'submit-ok=' + (document.querySelector('[data-testid=submit-ok]')?.textContent||'') + ' | submit-error=' + (document.querySelector('[data-testid=submit-error]')?.textContent||'')
+    ### Result
+    "submit-ok=รับแล้ว 1 รายการ · ชุดที่ 83 | submit-error="
+    await page.evaluate('() => \'submit-ok=\' + (document.querySelector(\'[data-testid=submit-ok]\')?.textContent||\'\') + \' | submit-error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r9
+$ playwright-cli click [data-testid=submit-files]
+    await page.locator('[data-testid=submit-files]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    ### Modal state
+    - [File chooser]: can be handled by upload
+    ### Snapshot
+$ playwright-cli upload /tmp/tmp.iENcWAvuA4/R11_W1_P1.JPG
+    await fileChooser.setFiles(["/tmp/tmp.iENcWAvuA4/R11_W1_P1.JPG"])
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r10
+    ### Snapshot changes since r9
+    - - generic [active] [ref=f5e1]:
+    + - generic [ref=f5e1]:
+        - main [ref=f5e9]:
+          - generic [ref=f5e12]:
+            - generic [ref=f5e13]:
+    -         - button "ไฟล์ภาพ" [ref=f5e14]
+    +         - button "ไฟล์ภาพ" [active] [ref=f5e14]
+$ playwright-cli click [data-testid=submit-send]
+    await page.locator('[data-testid=submit-send]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r11
+    ### Snapshot changes since r10
+    - - generic [ref=f5e1]:
+    + - generic [active] [ref=f5e1]:
+        - main [ref=f5e9]:
+          - generic [ref=f5e12]:
+            - generic [ref=f5e13]:
+    -         - button "ไฟล์ภาพ" [active] [ref=f5e14]
+    +         - button "ไฟล์ภาพ" [ref=f5e14]
+            ...
+    +       - status [ref=f5e22]: รับแล้ว 1 รายการ · ชุดที่ 84
+$ playwright-cli eval () => 'submit-ok=' + (document.querySelector('[data-testid=submit-ok]')?.textContent||'') + ' | submit-error=' + (document.querySelector('[data-testid=submit-error]')?.textContent||'')
+    ### Result
+    "submit-ok=รับแล้ว 1 รายการ · ชุดที่ 84 | submit-error="
+    await page.evaluate('() => \'submit-ok=\' + (document.querySelector(\'[data-testid=submit-ok]\')?.textContent||\'\') + \' | submit-error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r12
+$ playwright-cli click [data-testid=submit-files]
+    await page.locator('[data-testid=submit-files]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    ### Modal state
+    - [File chooser]: can be handled by upload
+    ### Snapshot
+$ playwright-cli upload /tmp/tmp.iENcWAvuA4/ภาพ ทดสอบ r11_w1_p1.jpg
+    await fileChooser.setFiles(["/tmp/tmp.iENcWAvuA4/ภาพ ทดสอบ r11_w1_p1.jpg"])
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r13
+    ### Snapshot changes since r12
+    - - generic [active] [ref=f6e1]:
+    + - generic [ref=f6e1]:
+        - main [ref=f6e9]:
+          - generic [ref=f6e12]:
+            - generic [ref=f6e13]:
+    -         - button "ไฟล์ภาพ" [ref=f6e14]
+    +         - button "ไฟล์ภาพ" [active] [ref=f6e14]
+$ playwright-cli click [data-testid=submit-send]
+    await page.locator('[data-testid=submit-send]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r14
+    ### Snapshot changes since r13
+    - - generic [ref=f6e1]:
+    + - generic [active] [ref=f6e1]:
+        - main [ref=f6e9]:
+          - generic [ref=f6e12]:
+            - generic [ref=f6e13]:
+    -         - button "ไฟล์ภาพ" [active] [ref=f6e14]
+    +         - button "ไฟล์ภาพ" [ref=f6e14]
+            ...
+    +       - status [ref=f6e22]: รับแล้ว 1 รายการ · ชุดที่ 85
+$ playwright-cli eval () => 'submit-ok=' + (document.querySelector('[data-testid=submit-ok]')?.textContent||'') + ' | submit-error=' + (document.querySelector('[data-testid=submit-error]')?.textContent||'')
+    ### Result
+    "submit-ok=รับแล้ว 1 รายการ · ชุดที่ 85 | submit-error="
+    await page.evaluate('() => \'submit-ok=\' + (document.querySelector(\'[data-testid=submit-ok]\')?.textContent||\'\') + \' | submit-error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r15
+$ playwright-cli click [data-testid=submit-files]
+    await page.locator('[data-testid=submit-files]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    ### Modal state
+    - [File chooser]: can be handled by upload
+    ### Snapshot
+$ playwright-cli upload /tmp/tmp.iENcWAvuA4/r11_w1_p1.jpg /tmp/tmp.iENcWAvuA4/r11_w1_p1.jpg
+    await fileChooser.setFiles(["/tmp/tmp.iENcWAvuA4/r11_w1_p1.jpg","/tmp/tmp.iENcWAvuA4/r11_w1_p1.jpg"])
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r16
+    ### Snapshot changes since r15
+    - - generic [active] [ref=f7e1]:
+    + - generic [ref=f7e1]:
+        - main [ref=f7e9]:
+          - generic [ref=f7e12]:
+            - generic [ref=f7e13]:
+    -         - button "ไฟล์ภาพ" [ref=f7e14]
+    +         - button "ไฟล์ภาพ" [active] [ref=f7e14]
+$ playwright-cli click [data-testid=submit-send]
+    await page.locator('[data-testid=submit-send]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r17
+    ### Snapshot changes since r16
+    - - generic [ref=f7e1]:
+    + - generic [active] [ref=f7e1]:
+        - main [ref=f7e9]:
+          - generic [ref=f7e12]:
+            - generic [ref=f7e13]:
+    -         - button "ไฟล์ภาพ" [active] [ref=f7e14]
+    +         - button "ไฟล์ภาพ" [ref=f7e14]
+            ...
+    +       - status [ref=f7e22]: รับแล้ว 2 รายการ · ชุดที่ 86
+$ playwright-cli eval () => 'submit-ok=' + (document.querySelector('[data-testid=submit-ok]')?.textContent||'') + ' | submit-error=' + (document.querySelector('[data-testid=submit-error]')?.textContent||'')
+    ### Result
+    "submit-ok=รับแล้ว 2 รายการ · ชุดที่ 86 | submit-error="
+    await page.evaluate('() => \'submit-ok=\' + (document.querySelector(\'[data-testid=submit-ok]\')?.textContent||\'\') + \' | submit-error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r18
+$ playwright-cli check [data-testid=submit-urgent]
+    await page.locator('[data-testid=submit-urgent]').check();
+$ playwright-cli click [data-testid=submit-files]
+    await page.locator('[data-testid=submit-files]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    ### Modal state
+    - [File chooser]: can be handled by upload
+    ### Snapshot
+$ playwright-cli upload /tmp/tmp.iENcWAvuA4/u1_r11_w1_p1.jpg /tmp/tmp.iENcWAvuA4/u2_r11_w1_p1.jpg /tmp/tmp.iENcWAvuA4/u3_r11_w1_p1.jpg /tmp/tmp.iENcWAvuA4/u4_r11_w1_p1.jpg /tmp/tmp.iENcWAvuA4/u5_r11_w1_p1.jpg /tmp/tmp.iENcWAvuA4/u6_r11_w1_p1.jpg
+    await fileChooser.setFiles(["/tmp/tmp.iENcWAvuA4/u1_r11_w1_p1.jpg","/tmp/tmp.iENcWAvuA4/u2_r11_w1_p1.jpg","/tmp/tmp.iENcWAvuA4/u3_r11_w1_p1.jpg","/tmp/tmp.iENcWAvuA4/u4_r11_w1_p1.jpg","/tmp/tmp.iENcWAvuA4/u5_r11_w1_p1.jpg","/tmp/tmp.iENcWAvuA4/u6_r11_w1_p1.jpg"])
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r19
+    ### Snapshot changes since r18
+    - - generic [active] [ref=f8e1]:
+    + - generic [ref=f8e1]:
+        - main [ref=f8e9]:
+          - generic [ref=f8e12]:
+            - generic [ref=f8e13]:
+    -         - button "ไฟล์ภาพ" [ref=f8e14]
+    +         - button "ไฟล์ภาพ" [active] [ref=f8e14]
+            - generic [ref=f8e15]:
+    -         - checkbox "งานด่วนทั้งชุด" [ref=f8e16]
+    +         - checkbox "งานด่วนทั้งชุด" [checked] [ref=f8e16]
+$ playwright-cli click [data-testid=submit-send]
+    await page.locator('[data-testid=submit-send]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    - Console: 1 errors, 0 warnings
+    ### Snapshot r20
+    ### Snapshot changes since r19
+    - - generic [ref=f8e1]:
+    + - generic [active] [ref=f8e1]:
+        - main [ref=f8e9]:
+          - generic [ref=f8e12]:
+            - generic [ref=f8e13]:
+    -         - button "ไฟล์ภาพ" [active] [ref=f8e14]
+    +         - button "ไฟล์ภาพ" [ref=f8e14]
+            ...
+    +       - alert [ref=f8e22]: ชุดด่วนต้องไม่เกิน 5 ไฟล์
+    ### Events
+    - New console entries: .playwright-cli/console-2026-12-21T04-16-09-070Z.log#L1
+$ playwright-cli eval () => 'submit-ok=' + (document.querySelector('[data-testid=submit-ok]')?.textContent||'') + ' | submit-error=' + (document.querySelector('[data-testid=submit-error]')?.textContent||'')
+    ### Result
+    "submit-ok= | submit-error=ชุดด่วนต้องไม่เกิน 5 ไฟล์"
+    await page.evaluate('() => \'submit-ok=\' + (document.querySelector(\'[data-testid=submit-ok]\')?.textContent||\'\') + \' | submit-error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/results
+    await page.goto('http://127.0.0.1:3430/results');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    ### Snapshot r21
+$ playwright-cli eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r => r.dataset.item+':'+r.dataset.status+':orig='+r.dataset.originalStatus+':seq='+r.dataset.seq+':att='+r.dataset.attempts).join(' | ') || '(no rows)'
+    ### Result
+    "r11_w1_p1.jpg:OK:orig=OK:seq=5:att=1 | r11_w1_p1.jpg:OK:orig=OK:seq=4:att=1 | ภาพ ทดสอบ r11_w1_p1.jpg:OK:orig=OK:seq=3:att=1 | R11_W1_P1.JPG:OK:orig=OK:seq=2:att=1 | fake.jpg:OK:orig=OK:seq=1:att=1"
+    await page.evaluate('() => [...document.querySelectorAll(\'[data-testid=result-row]\')].map(r => r.dataset.item+\':\'+r.dataset.status+\':orig=\'+r.dataset.originalStatus+\':seq=\'+r.dataset.seq+\':att=\'+r.dataset.attempts).join(\' | \') || \'(no rows)\'');
+$ playwright-cli screenshot --filename=/home/peera/cwn-id31-track-a/hw/test/evidence/exploration/CH-2.png
+    ### Result
+    - [Screenshot of viewport](../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-2.png)
+    // Screenshot viewport and save it as ../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-2.png
+    await page.screenshot({
+      path: '../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-2.png',
+      scale: 'css',
+      type: 'png'
+    });

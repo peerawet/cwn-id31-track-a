@@ -1,0 +1,279 @@
+# CH-1 · 2026-12-21T04:14:49Z · http://127.0.0.1:3430
+$ playwright-cli open http://127.0.0.1:3430/login
+    ### Browser `ex` opened with pid 138807.
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r1
+$ POST /api/test/reset -> {"ok":true}
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r2
+$ playwright-cli fill [data-testid=login-username] staff1
+    await page.locator('[data-testid=login-username]').fill('staff1');
+$ playwright-cli fill [data-testid=login-password] wrong-pass
+    await page.locator('[data-testid=login-password]').fill('wrong-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    - Console: 1 errors, 0 warnings
+    ### Snapshot r3
+    ### Snapshot changes since r2
+      - generic [active] [ref=f1e1]:
+        - main [ref=f1e2]:
+          - generic [ref=f1e4]:
+            - generic [ref=f1e5]:
+    -         - textbox "ชื่อผู้ใช้" [ref=f1e6]
+    +         - textbox "ชื่อผู้ใช้" [ref=f1e6]: staff1
+            - generic [ref=f1e7]:
+    -         - textbox "รหัสผ่าน" [ref=f1e8]
+    +         - textbox "รหัสผ่าน" [ref=f1e8]: wrong-pass
+    +       - alert [ref=f1e12]: ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+    ### Events
+    - New console entries: .playwright-cli/console-2026-12-21T04-14-51-687Z.log#L1
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/login | login-error=ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r4
+$ playwright-cli fill [data-testid=login-username] 
+    await page.locator('[data-testid=login-username]').fill('');
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+    await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    - Console: 1 errors, 0 warnings
+    ### Snapshot r5
+    ### Snapshot changes since r4
+      - generic [active] [ref=f2e1]:
+        - main [ref=f2e2]:
+          - generic [ref=f2e4]:
+            - generic [ref=f2e7]:
+    -         - textbox "รหัสผ่าน" [ref=f2e8]
+    +         - textbox "รหัสผ่าน" [ref=f2e8]: Hw-test-pass
+    +       - alert [ref=f2e12]: ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+    ### Events
+    - New console entries: .playwright-cli/console-2026-12-21T04-14-56-752Z.log#L1
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/login | login-error=ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r6
+$ playwright-cli fill [data-testid=login-username] STAFF1
+    await page.locator('[data-testid=login-username]').fill('STAFF1');
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+    await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    - Console: 1 errors, 0 warnings
+    ### Snapshot r7
+    ### Snapshot changes since r6
+      - generic [active] [ref=f3e1]:
+        - main [ref=f3e2]:
+          - generic [ref=f3e4]:
+            - generic [ref=f3e5]:
+    -         - textbox "ชื่อผู้ใช้" [ref=f3e6]
+    +         - textbox "ชื่อผู้ใช้" [ref=f3e6]: STAFF1
+            - generic [ref=f3e7]:
+    -         - textbox "รหัสผ่าน" [ref=f3e8]
+    +         - textbox "รหัสผ่าน" [ref=f3e8]: Hw-test-pass
+    +       - alert [ref=f3e12]: ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+    ### Events
+    - New console entries: .playwright-cli/console-2026-12-21T04-15-01-769Z.log#L1
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/login | login-error=ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r8
+$ playwright-cli fill [data-testid=login-username] staff1
+    await page.locator('[data-testid=login-username]').fill('staff1');
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+    await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r9
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/submit | login-error="
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/telemetry
+    await page.goto('http://127.0.0.1:3430/telemetry');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r10
+$ playwright-cli eval () => '/telemetry -> ' + location.pathname
+    ### Result
+    "/telemetry -> /login"
+    await page.evaluate('() => \'/telemetry -> \' + location.pathname');
+$ playwright-cli goto http://127.0.0.1:3430/report
+    await page.goto('http://127.0.0.1:3430/report');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r11
+$ playwright-cli eval () => '/report -> ' + location.pathname
+    ### Result
+    "/report -> /login"
+    await page.evaluate('() => \'/report -> \' + location.pathname');
+$ playwright-cli goto http://127.0.0.1:3430/results
+    await page.goto('http://127.0.0.1:3430/results');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    ### Snapshot r12
+$ playwright-cli eval () => '/results -> ' + location.pathname
+    ### Result
+    "/results -> /results"
+    await page.evaluate('() => \'/results -> \' + location.pathname');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/submit
+    - Page Title: BloodCount
+    ### Snapshot r13
+$ playwright-cli eval () => '/submit -> ' + location.pathname
+    ### Result
+    "/submit -> /submit"
+    await page.evaluate('() => \'/submit -> \' + location.pathname');
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r14
+$ playwright-cli fill [data-testid=login-username] admin1
+    await page.locator('[data-testid=login-username]').fill('admin1');
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+    await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/telemetry
+    - Page Title: BloodCount
+    ### Snapshot r15
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/telemetry | login-error="
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/submit
+    await page.goto('http://127.0.0.1:3430/submit');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r16
+$ playwright-cli eval () => 'admin1 /submit -> ' + location.pathname
+    ### Result
+    "admin1 /submit -> /login"
+    await page.evaluate('() => \'admin1 /submit -> \' + location.pathname');
+$ playwright-cli goto http://127.0.0.1:3430/results
+    await page.goto('http://127.0.0.1:3430/results');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r17
+$ playwright-cli eval () => 'admin1 /results -> ' + location.pathname
+    ### Result
+    "admin1 /results -> /login"
+    await page.evaluate('() => \'admin1 /results -> \' + location.pathname');
+$ playwright-cli goto http://127.0.0.1:3430/report
+    await page.goto('http://127.0.0.1:3430/report');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r18
+$ playwright-cli eval () => 'admin1 /report -> ' + location.pathname
+    ### Result
+    "admin1 /report -> /login"
+    await page.evaluate('() => \'admin1 /report -> \' + location.pathname');
+$ playwright-cli goto http://127.0.0.1:3430/telemetry
+    await page.goto('http://127.0.0.1:3430/telemetry');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/telemetry
+    - Page Title: BloodCount
+    ### Snapshot r19
+$ playwright-cli eval () => 'admin1 /telemetry -> ' + location.pathname
+    ### Result
+    "admin1 /telemetry -> /telemetry"
+    await page.evaluate('() => \'admin1 /telemetry -> \' + location.pathname');
+$ playwright-cli goto http://127.0.0.1:3430/login
+    await page.goto('http://127.0.0.1:3430/login');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r20
+$ playwright-cli fill [data-testid=login-username] reviewer1
+    await page.locator('[data-testid=login-username]').fill('reviewer1');
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+    await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+$ playwright-cli click [data-testid=login-submit]
+    await page.locator('[data-testid=login-submit]').click();
+    ### Page
+    - Page URL: http://127.0.0.1:3430/results
+    - Page Title: BloodCount
+    ### Snapshot r21
+$ playwright-cli eval () => location.pathname + ' | login-error=' + (document.querySelector('[data-testid=login-error]')?.textContent||'')
+    ### Result
+    "/results | login-error="
+    await page.evaluate('() => location.pathname + \' | login-error=\' + (document.querySelector(\'[data-testid=login-error]\')?.textContent||\'\')');
+$ playwright-cli goto http://127.0.0.1:3430/telemetry
+    await page.goto('http://127.0.0.1:3430/telemetry');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r22
+$ playwright-cli eval () => 'reviewer1 /telemetry -> ' + location.pathname
+    ### Result
+    "reviewer1 /telemetry -> /login"
+    await page.evaluate('() => \'reviewer1 /telemetry -> \' + location.pathname');
+$ playwright-cli cookie-clear
+    await page.context().clearCookies();
+$ playwright-cli goto http://127.0.0.1:3430/results
+    await page.goto('http://127.0.0.1:3430/results');
+    ### Page
+    - Page URL: http://127.0.0.1:3430/login
+    - Page Title: BloodCount
+    ### Snapshot r23
+$ playwright-cli eval () => 'หลังล้าง cookie /results -> ' + location.pathname
+    ### Result
+    "หลังล้าง cookie /results -> /login"
+    await page.evaluate('() => \'หลังล้าง cookie /results -> \' + location.pathname');
+$ playwright-cli screenshot --filename=/home/peera/cwn-id31-track-a/hw/test/evidence/exploration/CH-1.png
+    ### Result
+    - [Screenshot of viewport](../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-1.png)
+    // Screenshot viewport and save it as ../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-1.png
+    await page.screenshot({
+      path: '../../../cwn-id31-track-a/hw/test/evidence/exploration/CH-1.png',
+      scale: 'css',
+      type: 'png'
+    });

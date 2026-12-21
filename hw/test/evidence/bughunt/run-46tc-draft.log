@@ -1,0 +1,48 @@
+PASS TC-R1-1     1.6s data-status=OK
+PASS TC-R1-2     1.5s data-status=WARN
+FAIL TC-R1-3     2.4s data-status=WARN expected ALERT
+PASS TC-R1-4     1.5s data-status=ALERT
+PASS TC-R2-1     1.5s data-status=OK
+PASS TC-R2-2     1.5s data-status=WARN
+PASS TC-R2-3     1.5s data-status=WARN
+PASS TC-R3-1     1.5s data-status=ALERT
+PASS TC-R3-2     1.5s data-status=WARN
+PASS TC-R3-3     1.5s data-status=WARN
+PASS TC-R3-4     1.5s data-status=WARN
+PASS TC-R3-5     1.5s data-status=OK
+PASS TC-R3-6     1.5s data-status=OK
+PASS TC-R4-1     1.5s data-status=INVALID
+PASS TC-R4-2     1.4s data-status=ALERT
+PASS TC-R4-3     1.5s data-status=OK
+FAIL TC-R4-4     2.4s data-status=INVALID expected OK
+PASS TC-R4-5     1.5s data-status=INVALID
+PASS TC-PRI-1    1.5s data-status=INVALID
+PASS TC-MOCK-1   1.5s data-status=OK
+PASS TC-AUTH-1   4.2s staff1->/submit · staff2->/submit · reviewer1->/results · admin1->/telemetry
+PASS TC-AUTH-2   1.1s login-error="ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" · /submit -> 307
+PASS TC-G1-1     1.5s 400 · rows 0
+PASS TC-G1-2     3.6s 201 · 30 rows final
+PASS TC-G1-3     1.4s 400 · rows 0
+PASS TC-G2-1     2.8s 5242880 B 201 · 5242881 B 400 · rows 1
+PASS TC-G2-2     1.4s 400 · rows 0
+FAIL TC-G3-1     2.8s 5:201 6:201 rows 11 urgent 11
+PASS TC-G4-1     4.5s seq UUUUNUUUUNUUNNNNNNNN
+PASS TC-G5-1     3.6s OK · attempts 3
+PASS TC-G5-2     5s ERROR attempts 3 · resubmit -> 2 rows
+PASS TC-G6-1     2.2s 429 Retry-After 60 · urgent 201 · pending 200
+PASS TC-G8-1     4s 9 ตัวอักษร ปฏิเสธ · 10+ รับ · OK/WARN
+PASS TC-G9-1     2.5s ok-rate 70.0 · none
+PASS TC-G10-1    4.3s ok-rate 69.9 · red
+PASS TC-G9-2     5.1s 50.0 -> 100.0
+PASS TC-G11-1    2.9s header ตรง · 2 แถวตรง report-row
+PASS TC-G12-1    2.5s rows 1 (U2) · image U1 403
+PASS TC-G12-2    5.3s staff1 /telemetry -> /login · admin1 /submit -> /login · admin1 /results -> /login · reviewer1 /submit -> /login · admin1 POST override -> 403
+PASS TC-TEL-1    3.4s 172.18.0.3:8201 state=up count=15 · 172.18.0.4:8101 state=up count=15 · log 172.18.0.3:8201,172.18.0.4:8101
+PASS TC-FO-1     7.7s 20 final · ERROR 0 · 172.18.0.4:8101 up 20
+PASS TC-STAMP-1  4.8s 5 หน้ามี build-stamp ครบ
+PASS TC-API-1    1.5s health 200 · reset no key 403 · wrong 403 · ok 200
+PASS TC-SEC-1    1.7s 401 · 401 · 200 rid 1fcdd26dd4e5afb2ff04aeb1a3d022bb
+PASS TC-RES-1    17s 300 rows · top r11_w1_p1_p9030.jpg
+PASS TC-HIST-1   3.7s raw · original WARN · history
+
+43/46 PASS

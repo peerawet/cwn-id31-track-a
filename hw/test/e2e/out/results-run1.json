@@ -1,0 +1,462 @@
+{
+ "TC-R1-1": {
+  "id": "TC-R1-1",
+  "title": "R1: r11_w1_p1.jpg -> OK",
+  "result": "PASS",
+  "detail": "data-status=OK",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R1-1.gif",
+  "gif_bytes": 700410,
+  "at_utc": "2026-12-21T04:11:05.557Z"
+ },
+ "TC-R1-2": {
+  "id": "TC-R1-2",
+  "title": "R1: r11_w2_p1.jpg -> WARN",
+  "result": "PASS",
+  "detail": "data-status=WARN",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R1-2.gif",
+  "gif_bytes": 678239,
+  "at_utc": "2026-12-21T04:11:07.378Z"
+ },
+ "TC-R1-3": {
+  "id": "TC-R1-3",
+  "title": "R1: r11_w3_p1.jpg -> ALERT",
+  "result": "PASS",
+  "detail": "data-status=ALERT",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R1-3.gif",
+  "gif_bytes": 707943,
+  "at_utc": "2026-12-21T04:11:09.169Z"
+ },
+ "TC-R1-4": {
+  "id": "TC-R1-4",
+  "title": "R1: r11_w4_p1.jpg -> ALERT",
+  "result": "PASS",
+  "detail": "data-status=ALERT",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R1-4.gif",
+  "gif_bytes": 694036,
+  "at_utc": "2026-12-21T04:11:10.940Z"
+ },
+ "TC-R2-1": {
+  "id": "TC-R2-1",
+  "title": "R2: r11_w1_p3.jpg -> OK",
+  "result": "PASS",
+  "detail": "data-status=OK",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R2-1.gif",
+  "gif_bytes": 673767,
+  "at_utc": "2026-12-21T04:11:12.709Z"
+ },
+ "TC-R2-2": {
+  "id": "TC-R2-2",
+  "title": "R2: r11_w1_p4.jpg -> WARN",
+  "result": "PASS",
+  "detail": "data-status=WARN",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R2-2.gif",
+  "gif_bytes": 698343,
+  "at_utc": "2026-12-21T04:11:14.563Z"
+ },
+ "TC-R2-3": {
+  "id": "TC-R2-3",
+  "title": "R2: r11_w1_p5.jpg -> WARN",
+  "result": "PASS",
+  "detail": "data-status=WARN",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R2-3.gif",
+  "gif_bytes": 695712,
+  "at_utc": "2026-12-21T04:11:16.448Z"
+ },
+ "TC-R3-1": {
+  "id": "TC-R3-1",
+  "title": "R3: r4_w1_p1.jpg -> ALERT",
+  "result": "PASS",
+  "detail": "data-status=ALERT",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R3-1.gif",
+  "gif_bytes": 699563,
+  "at_utc": "2026-12-21T04:11:18.268Z"
+ },
+ "TC-R3-2": {
+  "id": "TC-R3-2",
+  "title": "R3: r5_w1_p1.jpg -> WARN",
+  "result": "PASS",
+  "detail": "data-status=WARN",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R3-2.gif",
+  "gif_bytes": 676925,
+  "at_utc": "2026-12-21T04:11:20.059Z"
+ },
+ "TC-R3-3": {
+  "id": "TC-R3-3",
+  "title": "R3: r6_w1_p1.jpg -> WARN",
+  "result": "PASS",
+  "detail": "data-status=WARN",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R3-3.gif",
+  "gif_bytes": 692979,
+  "at_utc": "2026-12-21T04:11:21.843Z"
+ },
+ "TC-R3-4": {
+  "id": "TC-R3-4",
+  "title": "R3: r7_w1_p1.jpg -> WARN",
+  "result": "PASS",
+  "detail": "data-status=WARN",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R3-4.gif",
+  "gif_bytes": 691682,
+  "at_utc": "2026-12-21T04:11:23.710Z"
+ },
+ "TC-R3-5": {
+  "id": "TC-R3-5",
+  "title": "R3: r8_w1_p1.jpg -> OK",
+  "result": "PASS",
+  "detail": "data-status=OK",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R3-5.gif",
+  "gif_bytes": 650120,
+  "at_utc": "2026-12-21T04:11:25.564Z"
+ },
+ "TC-R3-6": {
+  "id": "TC-R3-6",
+  "title": "R3: r9_w1_p1.jpg -> OK",
+  "result": "PASS",
+  "detail": "data-status=OK",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R3-6.gif",
+  "gif_bytes": 694245,
+  "at_utc": "2026-12-21T04:11:27.374Z"
+ },
+ "TC-R4-1": {
+  "id": "TC-R4-1",
+  "title": "R4 (T=0): r0_w0_p0.jpg -> INVALID",
+  "result": "PASS",
+  "detail": "data-status=INVALID",
+  "seconds": 1.4,
+  "gif": "evidence/gif/TC-R4-1.gif",
+  "gif_bytes": 713502,
+  "at_utc": "2026-12-21T04:11:29.129Z"
+ },
+ "TC-R4-2": {
+  "id": "TC-R4-2",
+  "title": "R4 (T=1): r0_w1_p0.jpg -> ALERT",
+  "result": "PASS",
+  "detail": "data-status=ALERT",
+  "seconds": 1.4,
+  "gif": "evidence/gif/TC-R4-2.gif",
+  "gif_bytes": 728367,
+  "at_utc": "2026-12-21T04:11:30.905Z"
+ },
+ "TC-R4-3": {
+  "id": "TC-R4-3",
+  "title": "R4 (T=39): r37_w1_p1.jpg -> OK",
+  "result": "PASS",
+  "detail": "data-status=OK",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-R4-3.gif",
+  "gif_bytes": 690415,
+  "at_utc": "2026-12-21T04:11:32.730Z"
+ },
+ "TC-R4-4": {
+  "id": "TC-R4-4",
+  "title": "R4 (T=40): r38_w1_p1.jpg -> OK",
+  "result": "PASS",
+  "detail": "data-status=OK",
+  "seconds": 1.4,
+  "gif": "evidence/gif/TC-R4-4.gif",
+  "gif_bytes": 719688,
+  "at_utc": "2026-12-21T04:11:34.527Z"
+ },
+ "TC-R4-5": {
+  "id": "TC-R4-5",
+  "title": "R4 (T=41): r39_w1_p1.jpg -> INVALID",
+  "result": "PASS",
+  "detail": "data-status=INVALID",
+  "seconds": 1.4,
+  "gif": "evidence/gif/TC-R4-5.gif",
+  "gif_bytes": 688265,
+  "at_utc": "2026-12-21T04:11:36.337Z"
+ },
+ "TC-PRI-1": {
+  "id": "TC-PRI-1",
+  "title": "G7: r39_w3_p0.jpg -> INVALID",
+  "result": "PASS",
+  "detail": "data-status=INVALID",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-PRI-1.gif",
+  "gif_bytes": 719105,
+  "at_utc": "2026-12-21T04:11:38.103Z"
+ },
+ "TC-MOCK-1": {
+  "id": "TC-MOCK-1",
+  "title": "mock default: slide.jpg -> OK",
+  "result": "PASS",
+  "detail": "data-status=OK",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-MOCK-1.gif",
+  "gif_bytes": 713894,
+  "at_utc": "2026-12-21T04:11:39.860Z"
+ },
+ "TC-AUTH-1": {
+  "id": "TC-AUTH-1",
+  "title": "ล็อกอินครบ 4 บัญชี แต่ละบทบาทไปหน้าแรกของตัวเอง",
+  "result": "PASS",
+  "detail": "staff1->/submit · staff2->/submit · reviewer1->/results · admin1->/telemetry",
+  "seconds": 4.2,
+  "gif": "evidence/gif/TC-AUTH-1.gif",
+  "gif_bytes": 997038,
+  "at_utc": "2026-12-21T04:11:44.548Z"
+ },
+ "TC-AUTH-2": {
+  "id": "TC-AUTH-2",
+  "title": "รหัสผ่านผิด: แสดง login-error และอยู่หน้า /login",
+  "result": "PASS",
+  "detail": "login-error=\"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\" · /submit -> 307",
+  "seconds": 1.1,
+  "gif": "evidence/gif/TC-AUTH-2.gif",
+  "gif_bytes": 424287,
+  "at_utc": "2026-12-21T04:11:45.924Z"
+ },
+ "TC-G1-1": {
+  "id": "TC-G1-1",
+  "title": "G1: ชุดว่าง (0 รายการ) ถูกปฏิเสธ ไม่มีแถวใหม่",
+  "result": "PASS",
+  "detail": "400 · rows 0",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-G1-1.gif",
+  "gif_bytes": 567419,
+  "at_utc": "2026-12-21T04:11:47.732Z"
+ },
+ "TC-G1-2": {
+  "id": "TC-G1-2",
+  "title": "G1: ชุด 30 รายการ (ขอบบน) รับครบและได้สถานะสุดท้ายครบ 30",
+  "result": "PASS",
+  "detail": "201 · 30 rows final",
+  "seconds": 3.7,
+  "gif": "evidence/gif/TC-G1-2.gif",
+  "gif_bytes": 1392674,
+  "at_utc": "2026-12-21T04:11:51.979Z"
+ },
+ "TC-G1-3": {
+  "id": "TC-G1-3",
+  "title": "G1: ชุด 31 รายการ ถูกปฏิเสธทั้งชุด",
+  "result": "PASS",
+  "detail": "400 · rows 0",
+  "seconds": 1.4,
+  "gif": "evidence/gif/TC-G1-3.gif",
+  "gif_bytes": 539685,
+  "at_utc": "2026-12-21T04:11:53.711Z"
+ },
+ "TC-G2-1": {
+  "id": "TC-G2-1",
+  "title": "G2: ไฟล์ 5 MiB พอดีรับ · 5 MiB + 1 ไบต์ปฏิเสธ",
+  "result": "PASS",
+  "detail": "5242880 B 201 · 5242881 B 400 · rows 1",
+  "seconds": 2.8,
+  "gif": "evidence/gif/TC-G2-1.gif",
+  "gif_bytes": 612560,
+  "at_utc": "2026-12-21T04:11:56.796Z"
+ },
+ "TC-G2-2": {
+  "id": "TC-G2-2",
+  "title": "G2: ชุดที่มีไฟล์ .txt ปนถูกปฏิเสธทั้งชุด ไม่บันทึกรายการดี",
+  "result": "PASS",
+  "detail": "400 · rows 0",
+  "seconds": 1.4,
+  "gif": "evidence/gif/TC-G2-2.gif",
+  "gif_bytes": 608082,
+  "at_utc": "2026-12-21T04:11:58.546Z"
+ },
+ "TC-G3-1": {
+  "id": "TC-G3-1",
+  "title": "G3: ชุดด่วน 5 รายการรับ (data-urgent=true) · 6 รายการปฏิเสธ",
+  "result": "PASS",
+  "detail": "5 -> 201 · 6 -> 400 · urgent rows 5",
+  "seconds": 1.9,
+  "gif": "evidence/gif/TC-G3-1.gif",
+  "gif_bytes": 885475,
+  "at_utc": "2026-12-21T04:12:00.795Z"
+ },
+ "TC-G4-1": {
+  "id": "TC-G4-1",
+  "title": "G4: หยุด Dispatcher ส่งปกติ 10 + ด่วน 5 + 5 แล้วเปิด · ลำดับ data-seq ตาม 4 : 1",
+  "result": "PASS",
+  "detail": "seq UUUUNUUUUNUUNNNNNNNN",
+  "seconds": 4.5,
+  "gif": "evidence/gif/TC-G4-1.gif",
+  "gif_bytes": 1180625,
+  "at_utc": "2026-12-21T04:12:05.786Z"
+ },
+ "TC-G5-1": {
+  "id": "TC-G5-1",
+  "title": "G5: fail2 ลองซ้ำแล้วได้ผลปกติ data-attempts=3",
+  "result": "PASS",
+  "detail": "OK · attempts 3",
+  "seconds": 3.6,
+  "gif": "evidence/gif/TC-G5-1.gif",
+  "gif_bytes": 800511,
+  "at_utc": "2026-12-21T04:12:09.740Z"
+ },
+ "TC-G5-2": {
+  "id": "TC-G5-2",
+  "title": "G5: poison ได้ ERROR data-attempts=3 · กดส่งใหม่ได้รายการใหม่",
+  "result": "PASS",
+  "detail": "ERROR attempts 3 · resubmit -> 2 rows",
+  "seconds": 5,
+  "gif": "evidence/gif/TC-G5-2.gif",
+  "gif_bytes": 900896,
+  "at_utc": "2026-12-21T04:12:15.181Z"
+ },
+ "TC-G6-1": {
+  "id": "TC-G6-1",
+  "title": "G6: ค้าง 200 แล้วชุดปกติ 1 รายการได้ 429 + Retry-After 60 · ชุดด่วนยังรับ",
+  "result": "PASS",
+  "detail": "429 Retry-After 60 · urgent 201 · pending 200",
+  "seconds": 2.2,
+  "gif": "evidence/gif/TC-G6-1.gif",
+  "gif_bytes": 579304,
+  "at_utc": "2026-12-21T04:12:17.730Z"
+ },
+ "TC-G8-1": {
+  "id": "TC-G8-1",
+  "title": "G8: staff ไม่มีปุ่มแก้ผล · เหตุผล 9 ตัวอักษรถูกปฏิเสธ · 10 ตัวอักษรรับ สถานะเดิมยังอยู่",
+  "result": "PASS",
+  "detail": "9 ตัวอักษร ปฏิเสธ · 10+ รับ · OK/WARN",
+  "seconds": 4,
+  "gif": "evidence/gif/TC-G8-1.gif",
+  "gif_bytes": 432591,
+  "at_utc": "2026-12-21T04:12:22.134Z"
+ },
+ "TC-G9-1": {
+  "id": "TC-G9-1",
+  "title": "G9 · G10: 7 OK + 3 WARN + 5 INVALID = 70.0 ไม่แดง (ไม่นับ INVALID)",
+  "result": "PASS",
+  "detail": "ok-rate 70.0 · none",
+  "seconds": 2.4,
+  "gif": "evidence/gif/TC-G9-1.gif",
+  "gif_bytes": 150010,
+  "at_utc": "2026-12-21T04:12:24.810Z"
+ },
+ "TC-G10-1": {
+  "id": "TC-G10-1",
+  "title": "G10: 51 OK + 22 WARN = 69.9 แดง",
+  "result": "PASS",
+  "detail": "ok-rate 69.9 · red",
+  "seconds": 4.9,
+  "gif": "evidence/gif/TC-G10-1.gif",
+  "gif_bytes": 120998,
+  "at_utc": "2026-12-21T04:12:29.943Z"
+ },
+ "TC-G9-2": {
+  "id": "TC-G9-2",
+  "title": "G9: อัตราปกติใช้สถานะหลังแก้ผล (1 OK + 1 WARN = 50.0 -> แก้ WARN เป็น OK = 100.0)",
+  "result": "PASS",
+  "detail": "50.0 -> 100.0",
+  "seconds": 5.1,
+  "gif": "evidence/gif/TC-G9-2.gif",
+  "gif_bytes": 662494,
+  "at_utc": "2026-12-21T04:12:35.497Z"
+ },
+ "TC-G11-1": {
+  "id": "TC-G11-1",
+  "title": "G11: CSV คอลัมน์ตามลำดับและตัวเลขตรงกับ report-row",
+  "result": "PASS",
+  "detail": "header ตรง · 2 แถวตรง report-row",
+  "seconds": 2.9,
+  "gif": "evidence/gif/TC-G11-1.gif",
+  "gif_bytes": 216447,
+  "at_utc": "2026-12-21T04:12:38.736Z"
+ },
+ "TC-G12-1": {
+  "id": "TC-G12-1",
+  "title": "G12: staff2 เห็นเฉพาะ U2 และเปิดภาพของ U1 ไม่ได้",
+  "result": "PASS",
+  "detail": "rows 1 (U2) · image U1 403",
+  "seconds": 2.5,
+  "gif": "evidence/gif/TC-G12-1.gif",
+  "gif_bytes": 177114,
+  "at_utc": "2026-12-21T04:12:41.448Z"
+ },
+ "TC-G12-2": {
+  "id": "TC-G12-2",
+  "title": "G12: สิทธิ์ตามบทบาท (staff /telemetry · admin /submit /results · admin แก้ผล · reviewer /submit)",
+  "result": "PASS",
+  "detail": "staff1 /telemetry -> /login · admin1 /submit -> /login · admin1 /results -> /login · reviewer1 /submit -> /login · admin1 POST override -> 403",
+  "seconds": 5.4,
+  "gif": "evidence/gif/TC-G12-2.gif",
+  "gif_bytes": 298274,
+  "at_utc": "2026-12-21T04:12:47.328Z"
+ },
+ "TC-TEL-1": {
+  "id": "TC-TEL-1",
+  "title": "ส่ง 30 รายการ: /telemetry มี upstream 2 แถว data-count > 0 · nginx_access.log มี 2 upstream",
+  "result": "PASS",
+  "detail": "172.18.0.3:8201 state=up count=15 · 172.18.0.4:8101 state=up count=15 · log 172.18.0.3:8201,172.18.0.4:8101",
+  "seconds": 3.4,
+  "gif": "evidence/gif/TC-TEL-1.gif",
+  "gif_bytes": 715293,
+  "at_utc": "2026-12-21T04:12:51.150Z"
+ },
+ "TC-FO-1": {
+  "id": "TC-FO-1",
+  "title": "หยุด mock-ai-1 รอ 10 วินาที ส่ง 20 รายการ ได้สถานะสุดท้ายที่ไม่ใช่ ERROR ครบ 20",
+  "result": "PASS",
+  "detail": "20 final · ERROR 0 · 172.18.0.3:8201 down 0 · 172.18.0.4:8101 up 20",
+  "seconds": 7.8,
+  "gif": "evidence/gif/TC-FO-1.gif",
+  "gif_bytes": 1782772,
+  "at_utc": "2026-12-21T04:13:10.141Z"
+ },
+ "TC-STAMP-1": {
+  "id": "TC-STAMP-1",
+  "title": "build-stamp ท้ายทุกหน้า: STUDENT_TAG · mock · commit · เวลา UTC",
+  "result": "PASS",
+  "detail": "5 หน้ามี build-stamp ครบ",
+  "seconds": 4.9,
+  "gif": "evidence/gif/TC-STAMP-1.gif",
+  "gif_bytes": 950769,
+  "at_utc": "2026-12-21T04:13:15.558Z"
+ },
+ "TC-API-1": {
+  "id": "TC-API-1",
+  "title": "/api/health 200 {\"status\":\"ok\"} · API ทดสอบต้องมี X-Test-Key",
+  "result": "PASS",
+  "detail": "health 200 · reset no key 403 · wrong 403 · ok 200",
+  "seconds": 1.5,
+  "gif": "evidence/gif/TC-API-1.gif",
+  "gif_bytes": 176339,
+  "at_utc": "2026-12-21T04:13:17.358Z"
+ },
+ "TC-SEC-1": {
+  "id": "TC-SEC-1",
+  "title": "NGINX: ไม่มี key / key ผิด ได้ 401 · key ถูกได้ 200 พร้อม X-Request-Id และ X-Upstream",
+  "result": "PASS",
+  "detail": "401 · 401 · 200 rid df4f81fd25cb860cafc9f6090f05c920",
+  "seconds": 1.7,
+  "gif": "evidence/gif/TC-SEC-1.gif",
+  "gif_bytes": 159638,
+  "at_utc": "2026-12-21T04:13:19.344Z"
+ },
+ "TC-RES-1": {
+  "id": "TC-RES-1",
+  "title": "/results แสดง 300 รายการในหน้าเดียว รายการใหม่อยู่บน",
+  "result": "FAIL",
+  "detail": "api submit 30 as staff1 -> 429 {\"error\":\"คิวเต็ม (เพดาน 200 รายการ) กรุณารอ 60 วินาที\"}",
+  "seconds": 1.3,
+  "gif": "evidence/gif/TC-RES-1.gif",
+  "gif_bytes": 95138,
+  "at_utc": "2026-12-21T04:13:20.825Z"
+ },
+ "TC-HIST-1": {
+  "id": "TC-HIST-1",
+  "title": "เก็บผลดิบ สถานะเดิม และประวัติการแก้ (หน้ารายละเอียดของรายการ)",
+  "result": "PASS",
+  "detail": "raw · original WARN · history",
+  "seconds": 3.7,
+  "gif": "evidence/gif/TC-HIST-1.gif",
+  "gif_bytes": 595159,
+  "at_utc": "2026-12-21T04:13:24.949Z"
+ }
+}
