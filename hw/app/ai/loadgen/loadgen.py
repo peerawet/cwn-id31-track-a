@@ -199,10 +199,13 @@ def level_stats(recs, warmup=WARMUP_S, measure=MEASURE_S):
 def failover_stats(recs, n_users=None):
     t0 = parse_iso(recs[0]["level_start"])
     b = {"0_30": 0, "30_40": 0, "40_90": 0}
+    stop = t0 + 30.0                              # README: started before 30 s but still open at the stop -> [30, 40)
     for r in recs:
         if not is_error(r):
             continue
         dt = parse_iso(r["t_start"]) - t0
+        if dt < 30 and (r.get("t_end") is None or parse_iso(r["t_end"]) >= stop):
+            dt = 30.0
         if 0 <= dt < 30:
             b["0_30"] += 1
         elif 30 <= dt < 40:

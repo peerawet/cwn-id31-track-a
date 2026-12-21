@@ -120,7 +120,7 @@ fetch)
   ls -l "$CFG/release-$TRACK";;
 destroy)
   load_st; vast destroy instance "$ID" -y; sleep 20
-  { date -u +%Y-%m-%dT%H:%M:%SZ; vast show instances; } > "$CFG/instances_empty.txt"; cat "$CFG/instances_empty.txt"
+  { date -u +%Y-%m-%dT%H:%M:%SZ; vast show instances; } > "$CFG/instances_empty-a.txt"; cat "$CFG/instances_empty-a.txt"
   mv "$ST" "$ST.destroyed";;
 web-gpu)
   load_st; E=$CFG/gpu-$TRACK.env; umask 077
