@@ -4,10 +4,10 @@
 
 ระบบ BloodCount (แทร็ก A ข้อ 9) นับเม็ดเลือดแดง เม็ดเลือดขาว และเกล็ดเลือดจากภาพสเมียร์ด้วย YOLO11s ที่เทรนเอง แล้วให้สถานะตามกติกา R1–R4 ผ่านเว็บที่มีคิว Dispatcher และ NGINX หน้า GPU 2 กลุ่ม
 
-- **โมเดล:** เทรน 60 epoch 181 วินาทีบน RTX 3090 · validation `status_agreement` **89.0** เทียบ Baseline **0.0** (`results/train/COMPARE.md`) · ชุดวัดผลลับ 36 ภาพตอบครบไม่มี error (ค่าตัวชี้วัดของชุดลับผู้สอนเป็นผู้คำนวณ)
-- **Serving บน 2 × RTX 3090:** ความจุ c1 = 16 · c2 = 64 · c3 = **256** ผู้ใช้พร้อมกัน ที่ p95 345 ms (SLO ≤ 500 ms) · Failover หยุด GPU 1 แล้ว error 0 ทุกช่วง
+- **โมเดล:** เทรน 200 epoch 316 วินาทีบน RTX 3090 · validation `status_agreement` **90.4** เทียบ Baseline **0.0** (`results/train/COMPARE.md`) · ชุดวัดผลลับ 36 ภาพตอบครบไม่มี error (ค่าตัวชี้วัดของชุดลับผู้สอนเป็นผู้คำนวณ)
+- **Serving บน 2 × RTX 3090:** ความจุ c1 = 48 · c2 = 64 · c3 = **256** ผู้ใช้พร้อมกัน ที่ p95 330 ms (SLO ≤ 500 ms) · Failover หยุด GPU 1 แล้ว error 0 ทุกช่วง
 - **ทดสอบเว็บ:** Playwright 56 Test Case ผ่าน **56/56** พร้อม GIF ทุกข้อ · Test Plan ถูกตรวจไขว้โดย Codex และแก้ข้อรุนแรงสูงครบ · เมื่อเปิด `BUG_MODE=1` ชุดทดสอบจับบั๊กที่ฝังได้ **3/3**
-- **ค่าใช้จ่าย:** $0.356 (บิล Vast.ai) · ลบเครื่องแล้ว
+- **ค่าใช้จ่ายของรอบที่ส่ง:** ดู `results/cost.md` · ลบเครื่องแล้ว
 
 **ข้อสรุป: ส่งมอบได้**
 
@@ -47,14 +47,14 @@ Test Case และผลจาก `test/TEST-PLAN.md` · `test/TEST-REPORT.md` 
 
 | NFR | หลักฐาน | ผล | สถานะ |
 |---|---|---|---|
-| NFR-01 | `results/serving/summary.json` | c3 ที่ความจุ 256 ผู้ใช้ p95 345 ms (≤ 500) | ✅ |
+| NFR-01 | `results/serving/summary.json` | c3 ที่ความจุ 256 ผู้ใช้ p95 330 ms (≤ 500) | ✅ |
 | NFR-02 | `summary.json` | error 0% ทุกขั้นของ c1 c2 c3 | ✅ |
-| NFR-03 | `results/quality/predictions.jsonl` 36/36 บรรทัด | รอผู้สอนคำนวณจากเฉลยลับ (validation 89.0) | ⏳ |
-| NFR-04 | `predictions.jsonl` · `baseline_predictions.jsonl` | รอผู้สอน (validation +89.0) | ⏳ |
+| NFR-03 | `results/quality/predictions.jsonl` 36/36 บรรทัด | รอผู้สอนคำนวณจากเฉลยลับ (validation 90.4) | ⏳ |
+| NFR-04 | `predictions.jsonl` · `baseline_predictions.jsonl` | รอผู้สอน (validation +90.4) | ⏳ |
 | NFR-05 | `failover_timeline.json` · `summary.json` | error `[40,90)` = 0 | ✅ |
 | NFR-06 | `app/SMOKE.md` หัวข้อ 3 | 90 รายการก่อน/หลัง restart web = 90/90 | ✅ |
 | NFR-07 | `TEST-REPORT.md` · การสแกนก่อน push | NGINX key ผิด 401 (`TC-SEC-1`) · สแกน repository ไม่พบ key/token/.env | ✅ |
-| NFR-08 | `evidence-live` heartbeat | ชุดลับประมวลผลบน instance 67025775 ช่วง `eval` ของ heartbeat | ✅ |
+| NFR-08 | `evidence-live` heartbeat | ชุดลับประมวลผลบน instance 67086545 ช่วง `eval` ของ heartbeat | ✅ |
 | NFR-09 | `TEST-REPORT.md` | 30 รายการครบใน 2.2 วินาที (`TC-G1-2`) | ✅ |
 | NFR-10 | `app/SMOKE.md` หัวข้อ 1 | health 200 ที่ 56 วินาทีหลัง `up -d --build` | ✅ |
 | NFR-11 | `TEST-REPORT.md` | 300 แถวในหน้าเดียว (`TC-RES-1`) | ✅ |
@@ -63,16 +63,16 @@ Test Case และผลจาก `test/TEST-PLAN.md` · `test/TEST-REPORT.md` 
 
 | แบบ | ค่าที่ตั้ง | ความจุ (N) | p95 ที่ความจุ | throughput ที่ความจุ |
 |---|---|---:|---:|---:|
-| c1 | GPU 0 · 1 process · `MAX_BATCH=1` | 16 | 362 ms | 53.52 rps |
-| c2 | GPU 0 · 1 process · micro-batching `MAX_BATCH=32` | 64 | 384 ms | 221.33 rps |
-| c3 | 2 GPU · 8 process · `MAX_BATCH=32` · NGINX `least_conn` | 256 | 345 ms | 756.60 rps |
+| c1 | GPU 0 · 1 process · `MAX_BATCH=1` | 48 | 497 ms | 97.15 rps |
+| c2 | GPU 0 · 1 process · micro-batching `MAX_BATCH=32` | 64 | 411 ms | 222.57 rps |
+| c3 | 2 GPU · 8 process · `MAX_BATCH=32` · NGINX `least_conn` | 256 | 330 ms | 806.83 rps |
 
-อัตราส่วนความจุ c2 ÷ c1 = 4.00× · c3 ÷ c2 = 4.00× (c3 ชนเพดาน ladder) · คอขวด c1/c2 คือ process เดียว (GPU util มัธยฐาน 17% / 28%) · c3 GPU util 82% / 81% · Failover 128 ผู้ใช้ หยุด GPU 1 ที่วินาทีที่ 30: error `[0,30)` 0 · `[30,40)` 0 · `[40,90)` 0
+อัตราส่วนความจุ c2 ÷ c1 = 1.33× · c3 ÷ c2 = 4.00× (c3 ชนเพดาน ladder) · คอขวด c1/c2 คืองานต่อภาพบน CPU ของ process เดียว (GPU util มัธยฐาน 28% / 29%) · c3 GPU util 75% / 74% · Failover 128 ผู้ใช้ หยุด GPU 1 ที่วินาทีที่ 30: error `[0,30)` 0 · `[30,40)` 0 · `[40,90)` 0 · เปิดกลับเมื่อครบ 90 วินาที
 
 ## 5. สิ่งที่ยังไม่ผ่านหรือยังไม่ได้ตรวจ
 
-1. คุณภาพบนชุดวัดผลลับ (NFR-03 ≥ 70.0 · NFR-04 ≥ +5.0) ยังไม่ทราบ เพราะเฉลยอยู่กับผู้สอน · บน validation ได้ 89.0 เทียบ 0.0 · รายการที่คาดว่าผิด 5 `id` อยู่ใน `COMPARE.md`
-2. `gpu-failover.gif` อัดหลังช่วงวินาทีที่ 25–45 (อธิบายใน `SERVING.md`) และ `failover_timeline.json` มี `restart_utc = null`
+1. คุณภาพบนชุดวัดผลลับ (NFR-03 ≥ 70.0 · NFR-04 ≥ +5.0) ยังไม่ทราบ เพราะเฉลยอยู่กับผู้สอน · บน validation ได้ 90.4 เทียบ 0.0 · รายการที่คาดว่าผิด 3 `id` อยู่ใน `COMPARE.md`
+2. หน้า `/telemetry` ใน `gpu-failover.gif` (วินาทีที่ 22–47) ยังแสดง GPU 1 เป็น `up` ตามกติกา 30 วินาทีของข้อกำหนด 9.4 (อธิบายใน `SERVING.md`)
 3. ไฟล์ข้อความที่ตั้งนามสกุล `.jpg` ผ่าน G2 (ความเสี่ยงต่ำ · `TEST-REPORT.md` หัวข้อ 4)
 4. ขอบวัน Asia/Bangkok ตรวจด้วย unit test ไม่ได้ตรวจผ่านหน้าเว็บ (`TC-G9-5`)
 
@@ -90,6 +90,6 @@ Test Case และผลจาก `test/TEST-PLAN.md` · `test/TEST-REPORT.md` 
 
 ## 7. ข้อชี้แจงต่อผู้ตรวจ (ตรวจทานก่อนส่ง · ไฟล์หลักฐานไม่ได้แก้)
 
-1. **K15 timelapse ห่างเกิน 20 ± 5 วินาที:** สคริปต์จับภาพ (`app/dashboard/timelapse.mjs`) รอให้หน้า Vast.ai โหลด (`domcontentloaded`) แล้วรออีก 6 วินาทีก่อนจับทุกรอบ แต่ละรอบจึงใช้ราว 33–35 วินาที ไม่ใช่ 20 วินาทีตามที่กำหนด และบางภาพจับตอนหน้าเว็บยังโหลดไม่เสร็จจึงเป็นภาพว่าง · ทุกภาพถูกส่งขึ้นเครื่องที่เช่าและมี sha256 อยู่ใน heartbeat ตามลำดับเวลา · ตัวเลข loss ในภาพตรงกับ `train-log.csv` ณ step เดียวกัน · ข้อนี้เป็นความผิดพลาดของสคริปต์ ไม่ได้แก้ภาพหรือ heartbeat ภายหลัง
-2. **K4 util ช่วง `train` (มัธยฐาน GPU 0 = 8% จาก heartbeat 4 บรรทัด):** การเทรนจริงใช้เพียง 181 วินาที (60 epoch · ข้อมูล 255 ภาพ) ขณะที่ heartbeat สุ่มค่า util ทุก 60 วินาที จึงมีเพียง 4 ค่า และ 2 ค่าแรกตกช่วงเตรียมข้อมูลและโหลดโมเดลก่อนเริ่ม epoch แรก · YOLO11s กับภาพ 640 px 16 ภาพต่อ step ทำให้ GPU รอ dataloader เป็นส่วนใหญ่ · หลักฐานว่าเทรนบน GPU จริง: `train-log.csv` บันทึก `gpu_mem_mb` ราว 4,000 MB ทุก step และ heartbeat ช่วง `eval` `load` มี util ของทั้ง 2 GPU สูงสุด 100%
-3. **M4c ข้อความใน `COMPARE.md` ว่า epoch 56 เป็นจุด `val_loss` ต่ำสุด:** ตัวเลขทุกค่าในตารางตรงกับ `val-log.csv` · `best.pt` เลือกตาม fitness ของ Ultralytics (`best_epoch 56` ใน `model-card.json`) ถ้าผู้ตรวจพบ epoch อื่นที่ `val_loss` ต่ำกว่า ให้ถือตัวเลขในล็อกเป็นหลัก
+1. **งานที่ส่งคือการรันบน GPU รอบที่ 2 (ทีมงานอนุญาตให้ทำเพิ่มและส่งใหม่ได้):** รอบ 1 (instance 67025775 · 20 ธ.ค.) เก็บไว้ครบที่ repo `peerawet/cwn-id31-track-a-run1` · รอบ 2 ครั้งแรก (instance 67085095) หยุดกลางทางเพราะสคริปต์ timelapse ทำงานซ้อนกัน 2 ตัวจนภาพเลขเดียวกันถูกเขียนทับ จึงลบเครื่องและเก็บหลักฐานไว้ที่ `peerawet/cwn-id31-track-a-run2-aborted` · repo นี้คือรอบ 2 ที่รันครบ (instance 67086545) มี `evidence-live` ของตัวเองตั้งแต่ heartbeat แรก · ไม่มีไฟล์ใดของรอบอื่นถูกนำมาใช้ใน `results/`
+2. **recorder push ด้วย deploy key แทน fine-grained token:** GitHub สร้าง fine-grained token ผ่าน API ไม่ได้ จึงใช้ deploy key แบบเขียนได้เฉพาะ repo นี้ (ส่งให้เครื่องเช่าทาง stdin · สิทธิ์ 600) และลบ key ออกจาก repo หลังปิดงาน เหมือนขั้นลบ token
+3. **สิ่งที่แก้ในรอบ 2:** timelapse จับภาพทุก 20 วินาทีตรงเวลาและไม่มีภาพว่าง (K15) · เทรน 200 epoch batch 32 ทำให้ util ของ GPU ช่วง `train` มัธยฐาน 89% (K4) · GIF failover อัดในช่วงวินาทีที่ 22–47 และมี `restart_utc`
