@@ -82,8 +82,8 @@ push)
 run)
   STEP=${2:?step}; load_st
   if [ "$STEP" = setup ]; then
-    (cd /mnt/c && "$DOCKER" exec -i multi-account bash -lc '. /workspace/.env;
-      printf "GH_EVIDENCE_TOKEN=%s\nROBOFLOW_API_KEY=%s\n" "$GH_EVIDENCE_TOKEN_A" "$ROBOFLOW_API_KEY"') |
+    { printf "GH_DEPLOY_KEY_B64=%s\n" "$(base64 -w0 "$CFG/deploy-$TRACK")"
+      (cd /mnt/c && "$DOCKER" exec -i multi-account bash -lc '. /workspace/.env; printf "ROBOFLOW_API_KEY=%s\n" "$ROBOFLOW_API_KEY"'); } |
       ssh "${SSHO[@]}" -p "$PORT" "root@$HOST" 'set -a; eval "$(cat)"; set +a; bash ~/hw/gpu/remote.sh setup'
   else shift; rsh "bash ~/hw/gpu/remote.sh $*"; fi;;
 start-json|end-json)
