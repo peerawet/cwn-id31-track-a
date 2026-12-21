@@ -30,4 +30,4 @@
 
 พรอมต์ที่ส่งให้ผู้ตรวจไขว้ (`cyolo1` · node `planreview_a`): ตรวจ `test/TEST-PLAN.md` เทียบ `docs/REQUIREMENTS.md` · `docs/DESIGN.md` 9.4–9.5 · `09_bloodcount.md` หัวข้อ 5 และ 9 และดูว่า `test/e2e/run.cjs` ตรวจสิ่งที่แผนอ้างจริง · ห้ามแก้ไฟล์ · ตอบตาราง ความรุนแรง สูง/กลาง/ต่ำ พร้อมข้อเสนอแก้ (คำตอบเต็ม `test/evidence/plan-review-cyolo1.md`)
 
-ผล: `test/CHARTERS.md` · `EXPLORATION.md` · `TEST-PLAN.md` (53 Test Case) · `PLAN-REVIEW.md` · `TEST-REPORT.md` (ผ่าน 53/53) · `BUG-HUNT.md` (จับได้ 3/3) · `test/e2e/` · `evidence/gif/TC-*.gif`
+ผล: `test/CHARTERS.md` · `EXPLORATION.md` · `TEST-PLAN.md` (56 Test Case) · `PLAN-REVIEW.md` · `TEST-REPORT.md` (ผ่าน 56/56) · `BUG-HUNT.md` (จับได้ 3/3) · `test/e2e/` · `evidence/gif/TC-*.gif`

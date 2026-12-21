@@ -173,19 +173,25 @@ add('TC-G1-1', 'G1: ชุดว่าง (0 รายการ) ถูกปฏ
   check(resp.status() === 400 && e && n === 0, `status ${resp.status()} err="${e}" rows=${n}`);
   return `400 · rows 0`;
 });
-add('TC-G1-2', 'G1: ชุด 30 รายการ (ขอบบน) รับครบและได้สถานะสุดท้ายครบ 30', async (page, ctx) => {
+add('TC-G1-2', 'G1 · NFR-09: ชุด 30 รายการรับครบและได้สถานะสุดท้ายครบภายใน 60 วินาที', async (page, ctx) => {
   await asUser(ctx, 'staff1');
   const s = await uiSubmit(page, names(R.ok, 30, 'b').map(n => file(n)));
   check(s.status === 201, `submit 30 -> ${s.status} ${s.err}`);
-  await asUser(ctx, 'reviewer1'); const t0 = Date.now(); const rs = await waitRows(page, 30);
-  await note(page, `30 รายการ -> 201 · result-row=${rs.length} final ใน ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-  check(rs.length === 30, `rows ${rs.length}`); return `201 · 30 rows final`;
+  const t0 = Date.now(); await asUser(ctx, 'reviewer1'); const rs = await waitRows(page, 30, 60000); const secs = (Date.now() - t0) / 1000;
+  await note(page, `30 รายการ -> 201 · result-row=${rs.length} ได้สถานะสุดท้ายครบใน ${secs.toFixed(1)} วินาที (NFR-09 ≤ 60)`);
+  check(rs.length === 30 && secs <= 60, `rows ${rs.length} in ${secs}s`); return `201 · 30 rows final in ${secs.toFixed(1)}s`;
 });
 add('TC-G1-3', 'G1: ชุด 31 รายการ ถูกปฏิเสธทั้งชุด', async (page, ctx) => {
   await asUser(ctx, 'staff1');
   const s = await uiSubmit(page, names(R.ok, 31, 'c').map(n => file(n)));
   const n = (await apiRows()).length; await note(page, `31 รายการ -> HTTP ${s.status} · submit-error="${s.err}" · rows=${n}`);
   check(s.status === 400 && s.err && n === 0, `status ${s.status} rows ${n}`); return `400 · rows 0`;
+});
+add('TC-G1-4', 'G1: ชุด 1 · 2 · 29 รายการรับ', async (page, ctx) => {
+  await asUser(ctx, 'staff1'); const out = [];
+  for (const [n, tag] of [[1, 'h'], [2, 'i'], [29, 'j']]) { await page.goto(BASE + '/submit'); const s = await uiSubmit(page, names(R.ok, n, tag).map(x => file(x))); out.push(`${n} -> ${s.status}`); await note(page, out.join(' · ')); }
+  const rows = (await apiRows()).length; await note(page, out.join(' · ') + ` · rows=${rows}`);
+  check(out.every(x => x.endsWith('201')) && rows === 32, out.join(' ') + ' rows ' + rows); return out.join(' · ') + ' · rows 32';
 });
 add('TC-G2-1', 'G2: 5,242,879 และ 5,242,880 ไบต์รับ · 5,242,881 ไบต์ปฏิเสธ', async (page, ctx) => {
   await asUser(ctx, 'staff1');
@@ -208,8 +214,8 @@ add('TC-G2-2', 'G2: ชุดที่มีไฟล์ .txt ปนถูกป
 add('TC-G2-3', 'G2: ภาพจริงที่เป็นนามสกุล .gif ถูกปฏิเสธทั้งชุด', async (page, ctx) => {
   await asUser(ctx, 'staff1'); await page.goto(BASE + '/submit');
   await page.$eval('[data-testid=submit-files]', el => el.removeAttribute('accept'));
-  const s = await uiSubmit(page, [file(R.ok), { name: 'r11_w1_p1.gif', mimeType: 'image/gif', buffer: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }]);
-  const n = (await apiRows()).length; await note(page, `${R.ok} + r11_w1_p1.gif -> HTTP ${s.status} "${s.err}" · rows=${n}`);
+  const s = await uiSubmit(page, [file(R.ok), { name: R.ok.replace(/\.\w+$/, '.gif'), mimeType: 'image/gif', buffer: Buffer.from('R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==', 'base64') }]);
+  const n = (await apiRows()).length; await note(page, `${R.ok} + ${R.ok.replace(/\.\w+$/, '.gif')} (GIF 1×1 ถอดรหัสได้ 42 ไบต์) -> HTTP ${s.status} "${s.err}" · rows=${n}`);
   check(s.status === 400 && n === 0, `status ${s.status} rows ${n}`); return `400 · rows 0`;
 });
 add('TC-G3-1', 'G3: ชุดด่วน 4 และ 5 รายการรับ (data-urgent=true) · 6 รายการปฏิเสธ', async (page, ctx) => {
@@ -273,17 +279,45 @@ add('TC-G6-1', 'G6: ค้าง 200 แล้วชุดปกติ 1 รา�
   check(a.status === 429 && a.retryAfter === '60' && /60/.test(a.err) && u.status === 201 && pend === '200', `+1 ${a.status}/${a.retryAfter} urgent ${u.status} pending ${pend}`);
   return `429 Retry-After 60 · urgent 201 · pending 200`;
 });
-add('TC-G6-2', 'G6: ค้าง 200 · ชุดปกติ 8 รายการได้ Retry-After 60 · 9 รายการได้ 120 และ submit-error บอกวินาที', async (page, ctx) => {
+add('TC-G6-2', 'G6: ค้าง 200 · ชุดปกติ 8 → Retry-After 60 · 9 → 120 · 17 → 180 และ submit-error บอกวินาที', async (page, ctx) => {
   await pause(true);
   for (let b = 0; b < 7; b++) await apiSubmit('staff1', names(R.ok, b < 6 ? 30 : 20, 'q' + b));
   await asUser(ctx, 'staff1');
   const a = await uiSubmit(page, names(R.ok, 8, 'e').map(n => file(n)));
   await page.goto(BASE + '/submit'); const b = await uiSubmit(page, names(R.ok, 9, 'f').map(n => file(n)));
+  await page.goto(BASE + '/submit'); const c = await uiSubmit(page, names(R.ok, 17, 'g').map(n => file(n)));
   const n = (await apiRows()).length;
-  await note(page, `200 + 8 -> ${a.status} Retry-After=${a.retryAfter} "${a.err}"\n200 + 9 -> ${b.status} Retry-After=${b.retryAfter} "${b.err}" · rows=${n}`);
+  await note(page, `200 + 8 -> ${a.status} Retry-After=${a.retryAfter} "${a.err}"\n200 + 9 -> ${b.status} Retry-After=${b.retryAfter} "${b.err}"\n200 + 17 -> ${c.status} Retry-After=${c.retryAfter} · rows=${n}`);
   await pause(false);
-  check(a.status === 429 && a.retryAfter === '60' && /60/.test(a.err) && b.status === 429 && b.retryAfter === '120' && /120/.test(b.err) && n === 200, `${a.status}/${a.retryAfter} ${b.status}/${b.retryAfter} rows ${n}`);
-  return `+8 429/60 · +9 429/120 · rows 200`;
+  check(a.status === 429 && a.retryAfter === '60' && /60/.test(a.err) && b.status === 429 && b.retryAfter === '120' && /120/.test(b.err) && c.status === 429 && c.retryAfter === '180' && n === 200,
+    `${a.status}/${a.retryAfter} ${b.status}/${b.retryAfter} ${c.status}/${c.retryAfter} rows ${n}`);
+  return `+8 429/60 · +9 429/120 · +17 429/180 · rows 200`;
+});
+add('TC-G6-3', 'G6: ค้าง 180 + ชุด 19 = 199 รับ · + 1 = 200 รับ · + 1 = 201 ปฏิเสธ', async (page, ctx) => {
+  await pause(true);
+  for (let b = 0; b < 6; b++) await apiSubmit('staff1', names(R.ok, 30, 'q' + b));
+  await asUser(ctx, 'staff1');
+  const a = await uiSubmit(page, names(R.ok, 19, 'r').map(n => file(n)));
+  await page.goto(BASE + '/submit'); const b = await uiSubmit(page, [file(R.ok.replace(/(\.\w+)$/, '_s200$1'))]);
+  await page.goto(BASE + '/submit'); const c = await uiSubmit(page, [file(R.ok.replace(/(\.\w+)$/, '_s201$1'))]);
+  const n = (await apiRows()).length;
+  await note(page, `180 + 19 = 199 -> ${a.status} · 199 + 1 = 200 -> ${b.status} · 200 + 1 -> ${c.status} Retry-After=${c.retryAfter} · rows=${n}`);
+  await pause(false);
+  check(a.status === 201 && b.status === 201 && c.status === 429 && n === 200, `${a.status} ${b.status} ${c.status} rows ${n}`);
+  return `199 -> 201 · 200 -> 201 · 201 -> 429 · rows 200`;
+});
+add('TC-G8-2', 'G8: นับเหตุผลเป็น Unicode code point (อีโมจินอก BMP 9 ตัวปฏิเสธ · 10 ตัวรับ)', async (page, ctx) => {
+  await apiSubmit('staff1', [R.warn]); await apiWaitFinal(1);
+  await asUser(ctx, 'reviewer1'); await page.goto(BASE + '/results');
+  await page.click('[data-testid=override-open]'); await page.selectOption('[data-testid=override-status]', 'OK');
+  const e9 = '\u{1F9EA}'.repeat(9), e10 = '\u{1F9EA}'.repeat(10);
+  await page.fill('[data-testid=override-reason]', e9); await page.click('[data-testid=override-submit]');
+  await page.waitForFunction(() => (document.querySelector('[data-testid=override-error]')?.textContent || '').trim().length > 0, null, { timeout: 8000 });
+  const err = (await page.textContent('[data-testid=override-error]')).trim();
+  await page.fill('[data-testid=override-reason]', e10); await page.click('[data-testid=override-submit]');
+  const t0 = Date.now(); let r; while (Date.now() - t0 < 10000) { r = (await pageRows(page))[0]; if (r.status === 'OK') break; await sleep(500); }
+  await note(page, `อีโมจิ 9 ตัว (9 code point · UTF-16 ${e9.length} หน่วย): "${err}" · 10 ตัว: data-status=${r.status} data-original-status=${r['original-status']}`);
+  check(err && r.status === 'OK' && r['original-status'] === 'WARN', `err "${err}" ${r.status}`); return `9 code point ปฏิเสธ · 10 รับ`;
 });
 add('TC-G8-1', 'G8: staff ไม่มีปุ่มแก้ผล · เหตุผล 9 และ 9+ช่องว่างหัวท้ายปฏิเสธ · 10 และ 11 code point รับ สถานะเดิมยังอยู่', async (page, ctx) => {
   await apiSubmit('staff1', [R.warn, R.warn.replace(/(\.\w+)$/, '_b$1')]); await apiWaitFinal(2);
@@ -320,8 +354,10 @@ async function reportCase(page, ctx, ok, warn, expRate, expAlert, extra = 0) {
   check(u1['ok-rate'] === expRate && u1.alert === expAlert, `${u1['ok-rate']}/${u1.alert}`);
   return `ok-rate ${u1['ok-rate']} · ${u1.alert}`;
 }
-add('TC-G9-1', 'G9 · G10: 7 OK + 3 WARN + 5 INVALID = 70.0 ไม่แดง (ไม่นับ INVALID)', (p, c) => reportCase(p, c, 7, 3, '70.0', 'none', 5));
-add('TC-G10-1', 'G10: 51 OK + 22 WARN = 69.9 แดง', (p, c) => reportCase(p, c, 51, 22, '69.9', 'red'));
+const G = T.report;   // edges of G10 for this problem (red when ok rate < G.thr)
+const gt = (k, x) => `${x[0]} OK + ${x[1]} WARN${x[2] ? ' + ' + x[2] + ' INVALID' : ''} = ${x[3]} ${x[4] === 'red' ? 'แดง' : 'ไม่แดง'}`;
+add('TC-G9-1', `G9 · G10: ${gt(0, G.g91)} (เกณฑ์ < ${G.thr} · ไม่นับ INVALID)`, (p, c) => reportCase(p, c, G.g91[0], G.g91[1], G.g91[3], G.g91[4], G.g91[2]));
+add('TC-G10-1', `G10: ${gt(0, G.g101)}`, (p, c) => reportCase(p, c, G.g101[0], G.g101[1], G.g101[3], G.g101[4], G.g101[2]));
 add('TC-G9-2', 'G9: อัตราปกติใช้สถานะหลังแก้ผล (1 OK + 1 WARN = 50.0 -> แก้ WARN เป็น OK = 100.0)', async (page, ctx) => {
   await apiSubmit('staff1', [R.ok, R.warn]); await apiWaitFinal(2);
   await asUser(ctx, 'reviewer1'); await page.goto(BASE + '/report'); await sleep(600);
@@ -353,7 +389,7 @@ add('TC-G9-3', 'G9: ปัดครึ่งขึ้น เศษต่ำก�
   twoUnits(p, c, { ok: 1, warn: 2, rate: '33.3', alert: 'red' }, { ok: 2, warn: 1, rate: '66.7', alert: 'red' }));
 add('TC-G9-4', 'G9: ครึ่งพอดี 1/16 = 6.3 (U1 แดง) · ตัวหาร 0 (U2 มีแต่ INVALID) = NA ไม่แดง', (p, c) =>
   twoUnits(p, c, { ok: 1, warn: 15, rate: '6.3', alert: 'red' }, { invalid: 1, rate: 'NA', alert: 'none' }));
-add('TC-G10-2', 'G10: 47 OK + 20 WARN = 70.1 ไม่แดง', (p, c) => reportCase(p, c, 47, 20, '70.1', 'none'));
+add('TC-G10-2', `G10: ${gt(0, G.g102)}`, (p, c) => reportCase(p, c, G.g102[0], G.g102[1], G.g102[3], G.g102[4], G.g102[2]));
 add('TC-G9-5', 'G9: วันของรายการตาม Asia/Bangkok (16:59:59Z -> วันเดิม · 17:00:00Z -> วันถัดไป) · unit test ของ lib/report.ts', async (page, ctx) => {
   let out = '';
   try { out = execFileSync(process.execPath, ['--experimental-strip-types', '--test', '--test-name-pattern=ขอบวัน', 'tests/rules.test.ts'],
@@ -521,7 +557,8 @@ function gifOf(webm, gif, seconds) {
       try { detail = await tc.fn(page, ctx); } catch (e) { res = 'FAIL'; detail = (e instanceof Fail ? '' : 'SCRIPT: ') + e.message.split('\n')[0]; await note(page, 'FAIL: ' + detail); }
       const secs = (Date.now() - t0) / 1000; const video = page.video(); await ctx.close();
       let gif = null, bytes = 0;
-      if (!NOGIF && video) { gif = path.join(GIF_DIR, `${tc.id}.gif`); bytes = gifOf(await video.path(), gif, secs); gif = path.relative(HW, gif); }
+      if (!NOGIF && video) { gif = path.join(GIF_DIR, `${tc.id}.gif`); bytes = gifOf(await video.path(), gif, secs); gif = path.relative(HW, gif);
+        if (bytes > 3 * 1024 * 1024) { res = 'FAIL'; detail = `SCRIPT: GIF ${bytes} B เกิน 3 MB · ` + detail; } }
       results[tc.id] = { id: tc.id, title: tc.title, result: res, detail, seconds: +secs.toFixed(1), gif, gif_bytes: bytes, at_utc: new Date().toISOString() };
     } catch (e) { results[tc.id] = { id: tc.id, title: tc.title, result: 'FAIL', detail: 'SETUP: ' + e.message.split('\n')[0], seconds: 0, gif: null, at_utc: new Date().toISOString() }; }
     fs.rmSync(vdir, { recursive: true, force: true });

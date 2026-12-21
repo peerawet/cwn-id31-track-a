@@ -35,7 +35,7 @@ exit_rows = [
     ("X2", "Test Case ทั้งหมดผ่าน ≥ 95%", f"{npass}/{n} = {npass / n * 100:.1f}%", npass / n >= 0.95),
     ("X3", "ไม่ผ่านแบบ \"เว็บผิด\" ความสำคัญสูง = 0", f"{sum(1 for f in fails if N.get('classify', {}).get(f['id'], '').startswith('เว็บผิด'))}", not any(N.get('classify', {}).get(f['id'], '').startswith('เว็บผิด') for f in fails)),
     ("X4", "ทุก Test Case มี GIF ≤ 3 MB", f"{gif_ok}/{n}", gif_ok == n),
-    ("X5", "BUG_MODE=1 จับบั๊กได้ ≥ 2 จาก 3", N["bughunt"], N["bughunt_ok"]),
+    ("X5", "BUG_MODE=1 ไม่ผ่าน ≥ 3 กติกา (V17)", N["bughunt"], N["bughunt_ok"]),
 ]
 ok_all = all(x[3] for x in exit_rows)
 md = f"""# TEST-REPORT · {T['plan']['name']} (D4 · `{T['tag']}`)
