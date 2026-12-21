@@ -23,7 +23,7 @@ R=$HW/results
 EV=$HOME/evidence
 PY=python3
 IMGSZ=640
-EPOCHS=${EPOCHS:-60}
+EPOCHS=${EPOCHS:-200}
 export STUDENT_TAG=$TAG MODELS_DIR=$R/train/weights RUN_DIR=$HW/runtime IMGSZ
 say() { echo "[remote $(date -u +%H:%M:%S)] $*"; }
 phase() { echo "$1" > "$HW/PHASE"; say "phase -> $1"; sleep 2; }
@@ -78,7 +78,7 @@ PY
 train)
   phase train
   ( cd "$HW/ai/train" && $PY train.py train --data "$HW/data" --out "$R/train" --epochs "$EPOCHS" --imgsz $IMGSZ \
-        --batch 16 --workers 8 --device 0 ) 2>&1 | tee "$HW/train.out" | grep -v '^ *[0-9]*/[0-9]*' | tail -20
+        --batch ${BATCH:-32} --workers 8 --cache ram --device 0 ) 2>&1 | tee "$HW/train.out" | grep -v '^ *[0-9]*/[0-9]*' | tail -20
   ls -l "$R/train/weights";;
 eval)
   phase eval
@@ -107,7 +107,8 @@ load)
 failover)
   phase failover; key
   bash "$HW/ai/serve/cluster.sh" status 2>/dev/null | grep -q 'CONFIG=c3' || cluster up --config c3 --model trained
-  $PY "$HW/ai/loadgen/loadgen.py" failover $C $H --out "$R/serving" --kill-cmd "bash $HW/ai/serve/cluster.sh kill-gpu 1"
+  $PY "$HW/ai/loadgen/loadgen.py" failover $C $H --out "$R/serving" --kill-cmd "bash $HW/ai/serve/cluster.sh kill-gpu 1" \
+      --restart-cmd "bash $HW/ai/serve/cluster.sh up --config c3 --model trained"
   $PY "$HW/ai/loadgen/loadgen.py" summarize --out "$R/serving"
   cat "$R/serving/summary.json" | head -c 1500;;
 videos)

@@ -301,6 +301,7 @@ def cmd_failover(a):
     tg, sink = setup(a)
     run = next_run(a.out, "failover", n_users)
     t0, ths = run_level(tg, sink, a.tag, "failover", n_users, run, a.duration)
+    print(f"FAILOVER_T0 {iso(t0)}", flush=True)   # local.sh failover-gif starts /telemetry recording at t0 + 22 s
     stop_utc = restart_utc = None
     stopped = []
     time.sleep(max(0, t0 + a.stop_at - time.time()))
