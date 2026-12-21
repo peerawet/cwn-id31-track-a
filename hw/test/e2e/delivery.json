@@ -1,0 +1,91 @@
+{
+ "summary": "ระบบ BloodCount (แทร็ก A ข้อ 9) นับเม็ดเลือดแดง เม็ดเลือดขาว และเกล็ดเลือดจากภาพสเมียร์ด้วย YOLO11s ที่เทรนเอง แล้วให้สถานะตามกติกา R1–R4 ผ่านเว็บที่มีคิว Dispatcher และ NGINX หน้า GPU 2 กลุ่ม\n\n- **โมเดล:** เทรน 60 epoch 181 วินาทีบน RTX 3090 · validation `status_agreement` **89.0** เทียบ Baseline **0.0** (`results/train/COMPARE.md`) · ชุดวัดผลลับ 36 ภาพตอบครบไม่มี error (ค่าตัวชี้วัดของชุดลับผู้สอนเป็นผู้คำนวณ)\n- **Serving บน 2 × RTX 3090:** ความจุ c1 = 16 · c2 = 64 · c3 = **256** ผู้ใช้พร้อมกัน ที่ p95 345 ms (SLO ≤ 500 ms) · Failover หยุด GPU 1 แล้ว error 0 ทุกช่วง\n- **ทดสอบเว็บ:** Playwright 56 Test Case ผ่าน **56/56** พร้อม GIF ทุกข้อ · Test Plan ถูกตรวจไขว้โดย Codex และแก้ข้อรุนแรงสูงครบ · เมื่อเปิด `BUG_MODE=1` ชุดทดสอบจับบั๊กที่ฝังได้ **3/3**\n- **ค่าใช้จ่าย:** $0.356 (บิล Vast.ai) · ลบเครื่องแล้ว",
+ "decision": "ส่งมอบได้",
+ "decision_note": "ผ่าน Exit Criteria ครบ 5 ข้อ และผ่าน NFR ที่วัดได้ทุกข้อ · ข้อที่ยังรอคือคุณภาพบนชุดวัดผลลับ (NFR-03 · NFR-04) ซึ่งผู้สอนเป็นผู้คำนวณจากเฉลยลับ",
+ "serving": "| แบบ | ค่าที่ตั้ง | ความจุ (N) | p95 ที่ความจุ | throughput ที่ความจุ |\n|---|---|---:|---:|---:|\n| c1 | GPU 0 · 1 process · `MAX_BATCH=1` | 16 | 362 ms | 53.52 rps |\n| c2 | GPU 0 · 1 process · micro-batching `MAX_BATCH=32` | 64 | 384 ms | 221.33 rps |\n| c3 | 2 GPU · 8 process · `MAX_BATCH=32` · NGINX `least_conn` | 256 | 345 ms | 756.60 rps |\n\nอัตราส่วนความจุ c2 ÷ c1 = 4.00× · c3 ÷ c2 = 4.00× (c3 ชนเพดาน ladder) · คอขวด c1/c2 คือ process เดียว (GPU util มัธยฐาน 17% / 28%) · c3 GPU util 82% / 81% · Failover 128 ผู้ใช้ หยุด GPU 1 ที่วินาทีที่ 30: error `[0,30)` 0 · `[30,40)` 0 · `[40,90)` 0",
+ "open": [
+  "คุณภาพบนชุดวัดผลลับ (NFR-03 ≥ 70.0 · NFR-04 ≥ +5.0) ยังไม่ทราบ เพราะเฉลยอยู่กับผู้สอน · บน validation ได้ 89.0 เทียบ 0.0 · รายการที่คาดว่าผิด 5 `id` อยู่ใน `COMPARE.md`",
+  "`gpu-failover.gif` อัดหลังช่วงวินาทีที่ 25–45 (อธิบายใน `SERVING.md`) และ `failover_timeline.json` มี `restart_utc = null`",
+  "ไฟล์ข้อความที่ตั้งนามสกุล `.jpg` ผ่าน G2 (ความเสี่ยงต่ำ · `TEST-REPORT.md` หัวข้อ 4)",
+  "ขอบวัน Asia/Bangkok ตรวจด้วย unit test ไม่ได้ตรวจผ่านหน้าเว็บ (`TC-G9-5`)"
+ ],
+ "exit": [
+  [
+   "X1 Test Case ขั้นต่ำของโจทย์ 100%",
+   "20/20 ✅"
+  ],
+  [
+   "X2 ทั้งหมด ≥ 95%",
+   "56/56 = 100.0% ✅"
+  ],
+  [
+   "X3 เว็บผิดความสำคัญสูง = 0",
+   "0 ✅"
+  ],
+  [
+   "X4 GIF ≤ 3 MB ครบ",
+   "56/56 ✅"
+  ],
+  [
+   "X5 BUG_MODE=1 ไม่ผ่าน ≥ 3 กติกา",
+   "3 กติกา · จับได้ 3/3 ✅"
+  ]
+ ],
+ "nfr": {
+  "NFR-01": [
+   "c3 ที่ความจุ 256 ผู้ใช้ p95 345 ms (≤ 500)",
+   true,
+   "`results/serving/summary.json`"
+  ],
+  "NFR-02": [
+   "error 0% ทุกขั้นของ c1 c2 c3",
+   true,
+   "`summary.json`"
+  ],
+  "NFR-03": [
+   "รอผู้สอนคำนวณจากเฉลยลับ (validation 89.0)",
+   null,
+   "`results/quality/predictions.jsonl` 36/36 บรรทัด"
+  ],
+  "NFR-04": [
+   "รอผู้สอน (validation +89.0)",
+   null,
+   "`predictions.jsonl` · `baseline_predictions.jsonl`"
+  ],
+  "NFR-05": [
+   "error `[40,90)` = 0",
+   true,
+   "`failover_timeline.json` · `summary.json`"
+  ],
+  "NFR-06": [
+   "90 รายการก่อน/หลัง restart web = 90/90",
+   true,
+   "`app/SMOKE.md` หัวข้อ 3"
+  ],
+  "NFR-07": [
+   "NGINX key ผิด 401 (`TC-SEC-1`) · สแกน repository ไม่พบ key/token/.env",
+   true,
+   "`TEST-REPORT.md` · การสแกนก่อน push"
+  ],
+  "NFR-08": [
+   "ชุดลับประมวลผลบน instance 67025775 ช่วง `eval` ของ heartbeat",
+   true,
+   "`evidence-live` heartbeat"
+  ],
+  "NFR-09": [
+   "30 รายการครบใน 2.2 วินาที (`TC-G1-2`)",
+   true,
+   "`TEST-REPORT.md`"
+  ],
+  "NFR-10": [
+   "health 200 ที่ 56 วินาทีหลัง `up -d --build`",
+   true,
+   "`app/SMOKE.md` หัวข้อ 1"
+  ],
+  "NFR-11": [
+   "300 แถวในหน้าเดียว (`TC-RES-1`)",
+   true,
+   "`TEST-REPORT.md`"
+  ]
+ }
+}
